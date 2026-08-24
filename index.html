@@ -8,24 +8,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#1E2A4A;
-    --navy-light:#2E3F68;
-    --marigold:#F2A541;
-    --marigold-dim:#F2A54133;
-    --sage:#6B8F71;
-    --bg:#F5F6F1;
+    --navy:#152447;
+    --navy-light:#25366B;
+    --marigold:#F4A93B;
+    --marigold-dim:#F4A93B33;
+    --sage:#1FA97F;
+    --coral:#EF6F6C;
+    --sky:#4E9BE0;
+    --bg:#F6F7F3;
     --card:#FFFFFF;
-    --text:#23262B;
+    --text:#20232B;
     --text-soft:#767C74;
     --border:#E4E6DE;
     --danger:#C4554D;
-    --paid:#4C8C5B;
-    --paid-bg:#4C8C5B1A;
-    --pending:#D98C3D;
-    --pending-bg:#D98C3D1A;
+    --paid:#1FA97F;
+    --paid-bg:#1FA97F1A;
+    --pending:#F4A93B;
+    --pending-bg:#F4A93B1F;
     --partial:#7C6FB0;
     --partial-bg:#7C6FB01A;
-    --radius:12px;
+    --radius:14px;
   }
   *{box-sizing:border-box;}
   body{
@@ -475,6 +477,30 @@
   .login-error{
     color:var(--danger);font-size:12.5px;min-height:16px;margin:-4px 0 10px 0;
   }
+  .auth-toggle{
+    display:flex;background:#EFF1EA;border-radius:10px;padding:3px;gap:3px;
+  }
+  .auth-toggle-btn{
+    flex:1;border:none;background:transparent;padding:8px 0;border-radius:8px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:var(--text-soft);cursor:pointer;
+    transition:background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .auth-toggle-btn.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(21,36,71,0.12);}
+  /* ---------- Sync banner (live clock + last-saved status) ---------- */
+  .sync-banner{
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    background:var(--navy);color:rgba(255,255,255,0.82);
+    font-size:12px;font-weight:500;letter-spacing:0.01em;
+    padding:6px 14px;text-align:center;
+  }
+  .sync-banner .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--sage);
+    box-shadow:0 0 0 3px rgba(31,169,127,0.25);
+    flex-shrink:0;
+  }
+  .sync-banner .dot.saving{background:var(--marigold);box-shadow:0 0 0 3px rgba(244,169,59,0.25);animation:pulseDot 1s ease-in-out infinite;}
+  @keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  .sync-banner b{color:#fff;font-weight:600;}
   /* ---------- Printable annual statement ---------- */
   #printArea{display:none;}
   #printArea table{width:100%;border-collapse:collapse;margin-top:14px;}
@@ -502,17 +528,44 @@
   <div class="orb o2"></div>
   <div class="orb o3"></div>
   <div class="login-box">
-    <p class="eyebrow" style="color:var(--marigold);">GST Association</p>
-    <h1 style="margin:0 0 4px 0;font-size:24px;">Sign in</h1>
-    <p class="hint" style="margin-bottom:18px;">Use the resident login to view, or the superuser login to manage everything.</p>
-    <input type="text" id="loginUser" class="member-input" placeholder="Username" autocomplete="username" />
-    <input type="password" id="loginPass" class="member-input" placeholder="Password" autocomplete="current-password" />
-    <p class="login-error" id="loginError"></p>
-    <button class="btn btn-primary" id="loginSubmit" style="width:100%;">Sign in</button>
+    <p class="eyebrow" style="color:var(--marigold);">Greenspace Tulasi</p>
+    <h1 style="margin:0 0 4px 0;font-size:26px;">GST Association</h1>
+    <p class="hint" id="loginClock" style="margin-bottom:18px;"></p>
+
+    <div class="auth-toggle">
+      <button class="auth-toggle-btn active" id="showSignIn" type="button">Sign in</button>
+      <button class="auth-toggle-btn" id="showSignUp" type="button">Sign up</button>
+    </div>
+
+    <div id="signInForm">
+      <p class="hint" style="margin:14px 0 12px;">Use your resident login, or the committee login to manage everything.</p>
+      <input type="text" id="loginUser" class="member-input" placeholder="Username" autocomplete="username" />
+      <input type="password" id="loginPass" class="member-input" placeholder="Password" autocomplete="current-password" />
+      <p class="login-error" id="loginError"></p>
+      <button class="btn btn-primary" id="loginSubmit" style="width:100%;">Sign in</button>
+    </div>
+
+    <div id="signUpForm" style="display:none;">
+      <p class="hint" style="margin:14px 0 12px;">New to the society? Create a login — a committee member approves it before you get access.</p>
+      <input type="text" id="suName" class="member-input" placeholder="Your full name" autocomplete="name" />
+      <input type="text" id="suFlat" class="member-input" placeholder="Flat number (optional)" />
+      <input type="text" id="suPhone" class="member-input" placeholder="Phone number (optional)" autocomplete="tel" />
+      <input type="text" id="suUsername" class="member-input" placeholder="Choose a username" autocomplete="username" />
+      <input type="password" id="suPassword" class="member-input" placeholder="Choose a password (6+ characters)" autocomplete="new-password" />
+      <p class="login-error" id="signUpError"></p>
+      <button class="btn btn-primary" id="signUpSubmit" style="width:100%;">Create account</button>
+    </div>
   </div>
 </div>
 
 <div id="appRoot" style="display:none;">
+
+<div class="sync-banner">
+  <span class="dot" id="syncDot"></span>
+  <span id="syncText">Live</span>
+  <span>&middot;</span>
+  <span id="headerClock"></span>
+</div>
 
 <header class="hero">
   <div class="orb o1"></div>
@@ -801,7 +854,7 @@
       <h3>Association accounts</h3>
       <p class="hint">Add or remove logins for the committee and residents. Passwords are shown here in plain text — this is a lightweight login, not bank-grade security (see the note at the bottom of the page).</p>
       <table>
-        <thead><tr><th style="width:8%">Photo</th><th style="width:16%">Name</th><th style="width:14%">Username</th><th style="width:14%">Password</th><th style="width:12%">Role</th><th style="width:16%">Email</th><th style="width:12%">Phone</th><th style="width:8%"></th></tr></thead>
+        <thead><tr><th style="width:7%">Photo</th><th style="width:14%">Name</th><th style="width:12%">Username</th><th style="width:13%">Password</th><th style="width:10%">Role</th><th style="width:14%">Email</th><th style="width:10%">Phone</th><th style="width:10%">Status</th><th style="width:7%"></th></tr></thead>
         <tbody id="usersBody"></tbody>
       </table>
       <div class="row-actions">
@@ -829,26 +882,52 @@ const SUPABASE_URL = 'https://nqkobzctwaumisjorcnw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_XaNLe5zwWLe6--vQ3LCJvQ_ZWOmQ97R';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-/* ---------------- storage helpers (backed by Supabase, not Claude) ---------------- */
+/* ---------------- storage helpers (now routed through the gst-api Edge Function) ----------------
+   The browser no longer talks to the kv_store table directly — the "anon key" you can see in
+   this file can no longer read or write anything by itself (see 1_lockdown_rls.sql). Every
+   get/set goes through the gst-api function, which checks who you are before touching data. */
+async function callApi(payload){
+  const { data, error } = await supabaseClient.functions.invoke('gst-api', { body: payload });
+  if(error){
+    // functions.invoke puts the server's JSON error body on error.context in supabase-js v2
+    let msg = error.message || 'Request failed';
+    try{ const ctx = await error.context?.json?.(); if(ctx?.error) msg = ctx.error; }catch(_e){}
+    throw new Error(msg);
+  }
+  return data;
+}
 async function sGet(key, fallback){
   try{
-    const { data, error } = await supabaseClient
-      .from('kv_store')
-      .select('value')
-      .eq('key', key)
-      .maybeSingle();
-    if(error){ console.error('storage get failed', key, error); return fallback; }
-    return data ? data.value : fallback;
+    const data = await callApi({ action:'get', key });
+    return (data && data.value != null) ? data.value : fallback;
   }catch(e){ console.error('storage get failed', key, e); return fallback; }
 }
 async function sSet(key, value){
+  const dot = document.getElementById('syncDot'), txt = document.getElementById('syncText');
+  if(dot) dot.classList.add('saving');
+  if(txt) txt.textContent = 'Saving…';
   try{
-    const { error } = await supabaseClient
-      .from('kv_store')
-      .upsert({ key, value, updated_at: new Date().toISOString() });
-    if(error) console.error('storage set failed', key, error);
-  }catch(e){ console.error('storage set failed', key, e); }
+    await callApi({ action:'set', key, value });
+    if(dot) dot.classList.remove('saving');
+    if(txt) txt.textContent = 'Saved ' + new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    return true;
+  }catch(e){
+    console.error('storage set failed', key, e);
+    if(dot) dot.classList.remove('saving');
+    if(txt) txt.textContent = 'Save failed';
+    toast('Not saved — ' + e.message);
+    return false;
+  }
 }
+function tickClocks(){
+  const now = new Date();
+  const stamp = now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}) + ' · ' +
+                now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const a = document.getElementById('loginClock'); if(a) a.textContent = stamp;
+  const b = document.getElementById('headerClock'); if(b) b.textContent = stamp;
+}
+tickClocks();
+setInterval(tickClocks, 15000);
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -937,30 +1016,87 @@ function hideLoginGate(){
   document.getElementById('loginGate').style.display='none';
   document.getElementById('appRoot').style.display='block';
 }
-function attemptLogin(){
+async function attemptLogin(){
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
-  const match = users.find(x=>x.username===u && x.password===p);
-  if(!match){
+  if(!u || !p){
+    document.getElementById('loginError').textContent = 'Enter a username and password.';
+    return;
+  }
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email: `${u}@gst.local`, password: p });
+  if(error || !data?.user){
     document.getElementById('loginError').textContent = 'Incorrect username or password.';
     return;
   }
-  currentUser = match;
-  isSuperuser = match.role==='superuser';
+  const authUser = data.user;
+  const legacyId = authUser.user_metadata?.legacy_id;
+  const role = authUser.app_metadata?.role === 'superuser' ? 'superuser' : 'viewer';
+  const approved = authUser.app_metadata?.approved !== false;
+  if(role !== 'superuser' && !approved){
+    document.getElementById('loginError').textContent = 'Your account is waiting for a committee member to approve it.';
+    await supabaseClient.auth.signOut();
+    return;
+  }
+  document.getElementById('loginSubmit').disabled = true;
+  document.getElementById('loginError').textContent = 'Signing in…';
+  if(!appDataLoaded){ await loadAppData(); }
+  const match = users.find(x=>x.id===legacyId);
+  currentUser = match || { id:legacyId, name:u, username:u, role, email:'', phone:'', photo:'' };
+  isSuperuser = role === 'superuser';
   authenticated = true;
+  document.getElementById('loginSubmit').disabled = false;
   hideLoginGate();
   updateAccessUI();
   moveTabIndicator(document.querySelector('.tab-btn.active'));
   logAction('Signed in');
-  toast(`Signed in as ${match.name}`);
+  toast(`Signed in as ${currentUser.name}`);
 }
 document.getElementById('loginSubmit').addEventListener('click', attemptLogin);
 document.getElementById('loginPass').addEventListener('keydown', e=>{ if(e.key==='Enter') attemptLogin(); });
 document.getElementById('loginUser').addEventListener('keydown', e=>{ if(e.key==='Enter') attemptLogin(); });
-document.getElementById('logoutBtn').addEventListener('click', ()=>{
+document.getElementById('logoutBtn').addEventListener('click', async ()=>{
   if(authenticated) logAction('Signed out');
+  await supabaseClient.auth.signOut();
   authenticated = false; isSuperuser = false; currentUser = null;
   showLoginGate();
+});
+
+/* ---------------- sign-in / sign-up toggle ---------------- */
+document.getElementById('showSignIn').addEventListener('click', ()=>{
+  document.getElementById('showSignIn').classList.add('active');
+  document.getElementById('showSignUp').classList.remove('active');
+  document.getElementById('signInForm').style.display='';
+  document.getElementById('signUpForm').style.display='none';
+});
+document.getElementById('showSignUp').addEventListener('click', ()=>{
+  document.getElementById('showSignUp').classList.add('active');
+  document.getElementById('showSignIn').classList.remove('active');
+  document.getElementById('signUpForm').style.display='';
+  document.getElementById('signInForm').style.display='none';
+});
+document.getElementById('signUpSubmit').addEventListener('click', async ()=>{
+  const name = document.getElementById('suName').value.trim();
+  const flat = document.getElementById('suFlat').value.trim();
+  const phone = document.getElementById('suPhone').value.trim();
+  const username = document.getElementById('suUsername').value.trim().toLowerCase();
+  const password = document.getElementById('suPassword').value;
+  const errEl = document.getElementById('signUpError');
+  errEl.textContent = '';
+  if(!name || !username || !password){ errEl.textContent = 'Name, username and password are required.'; return; }
+  if(password.length < 6){ errEl.textContent = 'Password must be at least 6 characters.'; return; }
+  const btn = document.getElementById('signUpSubmit');
+  btn.disabled = true; btn.textContent = 'Creating account…';
+  try{
+    await callApi({ action:'signUp', username, password, name, phone, flat });
+    document.getElementById('signUpForm').style.display='none';
+    document.getElementById('showSignIn').click();
+    document.getElementById('loginUser').value = username;
+    document.getElementById('loginError').textContent = 'Account created — a committee member needs to approve it before you can sign in.';
+  }catch(e){
+    errEl.textContent = e.message || 'Could not create that account.';
+  }finally{
+    btn.disabled = false; btn.textContent = 'Create account';
+  }
 });
 
 function updateAccessUI(){
@@ -985,7 +1121,7 @@ function updateAccessUI(){
 }
 
 /* ---------------- Users tab: my profile + account management ---------------- */
-function renderUsersTab(){
+async function renderUsersTab(){
   if(!currentUser) return;
   document.getElementById('myName').value = currentUser.name||'';
   document.getElementById('myEmail').value = currentUser.email||'';
@@ -994,7 +1130,10 @@ function renderUsersTab(){
   pendingPhoto = null;
   document.getElementById('myAvatarPreview').src = currentUser.photo || placeholderAvatar(currentUser.name);
   document.getElementById('allUsersCard').style.display = isSuperuser ? '' : 'none';
-  if(isSuperuser) renderUsersTable();
+  if(isSuperuser){
+    users = await sGet('gst-users', users); // pick up any pending sign-ups since last load
+    renderUsersTable();
+  }
 }
 document.getElementById('myAvatarInput').addEventListener('change', async e=>{
   const file = e.target.files[0];
@@ -1011,7 +1150,11 @@ document.getElementById('mySaveBtn').addEventListener('click', async ()=>{
   currentUser.email = document.getElementById('myEmail').value.trim();
   currentUser.phone = document.getElementById('myPhone').value.trim();
   const newPass = document.getElementById('myNewPassword').value.trim();
-  if(newPass) currentUser.password = newPass;
+  if(newPass){
+    const { error: pwErr } = await supabaseClient.auth.updateUser({ password: newPass });
+    if(pwErr){ toast('Password not changed — ' + pwErr.message); }
+  }
+  delete currentUser.password; // no longer stored in the shared blob — Supabase Auth holds it now
   if(pendingPhoto){ currentUser.photo = pendingPhoto; pendingPhoto = null; }
   await saveUsers();
   logAction('Updated their own profile');
@@ -1028,7 +1171,7 @@ function renderUsersTable(){
       <td data-label="Photo">${u.photo?`<img src="${u.photo}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"/>`:`<img src="${placeholderAvatar(u.name)}" style="width:36px;height:36px;border-radius:50%;"/>`}</td>
       <td data-label="Name"><input class="member-input" data-f="name" value="${escapeHtml(u.name)}"/></td>
       <td data-label="Username"><input class="member-input" data-f="username" value="${escapeHtml(u.username)}"/></td>
-      <td data-label="Password"><input class="member-input" data-f="password" value="${escapeHtml(u.password)}"/></td>
+      <td data-label="Password"><input class="member-input" data-f="password" type="password" placeholder="Set new password" value=""/></td>
       <td data-label="Role">
         <select class="member-input" data-f="role">
           <option value="viewer" ${u.role==='viewer'?'selected':''}>Viewer</option>
@@ -1037,17 +1180,47 @@ function renderUsersTable(){
       </td>
       <td data-label="Email"><input class="member-input" data-f="email" value="${escapeHtml(u.email||'')}"/></td>
       <td data-label="Phone"><input class="member-input" data-f="phone" value="${escapeHtml(u.phone||'')}"/></td>
+      <td data-label="Status">${u.approved===false
+          ? `<button class="btn btn-primary approve-btn" style="padding:5px 10px;font-size:12px;">Approve</button>`
+          : `<span style="color:var(--sage);font-size:12.5px;font-weight:600;">&#10003; Active</span>`}</td>
       <td data-label=""><button class="icon-btn" title="Remove account">&#10005;</button></td>
     `;
+    if(u.approved===false){
+      tr.querySelector('.approve-btn').addEventListener('click', async ()=>{
+        try{
+          await callApi({ action:'approveUser', legacyId:u.id });
+          u.approved = true;
+          await saveUsers();
+          logAction(`Approved account "${u.username}"`);
+          toast(`"${u.username}" can now sign in`);
+          renderUsersTable();
+        }catch(e){ toast('Failed: '+e.message); }
+      });
+    }
     tr.querySelectorAll('input,select').forEach(el=>{
       el.addEventListener('change', async ()=>{
         const field = el.dataset.f;
         if((field==='name'||field==='username'||field==='password') && !el.value.trim()){
           toast('That field cannot be empty'); el.value = u[field]; return;
         }
-        if(field==='role' && u.role==='superuser' && el.value!=='superuser'){
-          const superCount = users.filter(x=>x.role==='superuser').length;
-          if(superCount<=1){ toast('Cannot demote the only superuser account'); el.value='superuser'; return; }
+        // username can no longer be changed here — it's tied to the Supabase Auth login email
+        if(field==='username'){ toast('Username cannot be changed here — remove and re-add the account instead'); el.value=u.username; return; }
+        if(field==='password'){
+          try{
+            await callApi({ action:'setPassword', legacyId:u.id, newPassword: el.value.trim() });
+            toast(`Password reset for "${u.username}"`);
+            logAction(`Reset password for account "${u.username}"`);
+          }catch(e){ toast('Failed: '+e.message); }
+          el.value = ''; return; // never keep passwords sitting in the blob
+        }
+        if(field==='role'){
+          if(u.role==='superuser' && el.value!=='superuser'){
+            const superCount = users.filter(x=>x.role==='superuser').length;
+            if(superCount<=1){ toast('Cannot demote the only superuser account'); el.value='superuser'; return; }
+          }
+          try{
+            await callApi({ action:'setRole', legacyId:u.id, newRole: el.value });
+          }catch(e){ toast('Failed: '+e.message); el.value=u.role; return; }
         }
         u[field] = el.value.trim ? el.value.trim() : el.value;
         await saveUsers();
@@ -1061,20 +1234,29 @@ function renderUsersTable(){
       const superCount = users.filter(x=>x.role==='superuser').length;
       if(u.role==='superuser' && superCount<=1){ toast('Cannot delete the only superuser account'); return; }
       if(!confirm(`Remove the login "${u.username}"?`)) return;
-      users = users.filter(x=>x.id!==u.id);
-      await saveUsers();
-      logAction(`Removed account "${u.username}"`);
-      renderUsersTable();
+      try{
+        await callApi({ action:'deleteUser', legacyId:u.id });
+        users = users.filter(x=>x.id!==u.id);
+        await saveUsers();
+        logAction(`Removed account "${u.username}"`);
+        renderUsersTable();
+      }catch(e){ toast('Failed: '+e.message); }
     });
     body.appendChild(tr);
   });
 }
 document.getElementById('addUserBtn').addEventListener('click', async ()=>{
-  const nu = {id:'u'+Date.now(), name:'New user', username:'user'+Math.floor(Math.random()*9000+1000), password:'changeme', role:'viewer', email:'', phone:'', photo:''};
-  users.push(nu);
-  await saveUsers();
-  logAction(`Added account "${nu.username}"`);
-  renderUsersTable();
+  const username = 'user'+Math.floor(Math.random()*9000+1000);
+  const tempPassword = 'changeme'+Math.floor(Math.random()*900+100);
+  try{
+    const res = await callApi({ action:'createUser', username, password: tempPassword, name:'New user' });
+    const nu = {id:res.legacyId, name:'New user', username, role:'viewer', email:'', phone:'', photo:''};
+    users.push(nu);
+    await saveUsers();
+    logAction(`Added account "${username}"`);
+    renderUsersTable();
+    toast(`Account created — username "${username}", temp password "${tempPassword}". Tell them to change it in My Profile.`);
+  }catch(e){ toast('Failed: '+e.message); }
 });
 
 /* ---------------- activity log ---------------- */
@@ -2004,9 +2186,12 @@ function renderDashboard(){
 }
 
 /* ---------------- init ---------------- */
-async function init(){
-  renderFacade();
-  await migrateOldCredentialsIfNeeded();
+// Data now lives behind a real login (the gst-api function requires a signed-in
+// session to read anything), so it can only be fetched AFTER sign-in — there's
+// no more "load it quietly behind the login gate" step. This runs right after
+// attemptLogin() succeeds.
+let appDataLoaded = false;
+async function loadAppData(){
   await loadUsers();
   await loadAuditLog();
   const existingMembers = await sGet('gst-members', null);
@@ -2023,9 +2208,10 @@ async function init(){
   if(!existingMembers){
     await saveMembers();
   }
-  // data is loaded and rendered into the hidden appRoot; the login gate stays
-  // on top until someone signs in with either account
-  updateAccessUI();
+  appDataLoaded = true;
+}
+function init(){
+  renderFacade();
   document.getElementById('loginUser').focus();
 }
 init();
