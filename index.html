@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GST Association</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1E2A4A;
+    --navy-light:#2E3F68;
+    --marigold:#F2A541;
+    --marigold-dim:#F2A54133;
+    --sage:#6B8F71;
+    --bg:#F5F6F1;
+    --card:#FFFFFF;
+    --text:#23262B;
+    --text-soft:#767C74;
+    --border:#E4E6DE;
+    --danger:#C4554D;
+    --paid:#4C8C5B;
+    --paid-bg:#4C8C5B1A;
+    --pending:#D98C3D;
+    --pending-bg:#D98C3D1A;
+    --partial:#7C6FB0;
+    --partial-bg:#7C6FB01A;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 8% -10%, #E9EEF7 0%, transparent 45%),
+      radial-gradient(circle at 100% 0%, #FCEFDD 0%, transparent 40%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    letter-spacing:-0.01em;
+  }
+  /* ---------- Header / signature window motif ---------- */
+  header.hero{
+    position:relative;
+    background:linear-gradient(180deg,var(--navy) 0%,var(--navy-light) 100%);
+    color:#fff;
+    padding:0 0 28px 0;
+    overflow:hidden;
+  }
+  .orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(30px);
+    opacity:0.35;
+    pointer-events:none;
+  }
+  .orb.o1{width:180px;height:180px;background:var(--marigold);top:-60px;left:8%;animation:driftA 22s ease-in-out infinite;}
+  .orb.o2{width:140px;height:140px;background:var(--sage);top:40px;right:6%;animation:driftB 26s ease-in-out infinite;}
+  .orb.o3{width:110px;height:110px;background:#7C9FD9;top:10px;left:48%;animation:driftC 19s ease-in-out infinite;}
+  @keyframes driftA{0%,100%{transform:translate(0,0);}50%{transform:translate(30px,26px);}}
+  @keyframes driftB{0%,100%{transform:translate(0,0);}50%{transform:translate(-24px,20px);}}
+  @keyframes driftC{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(14px,-18px) scale(1.12);}}
+  .fly-layer{
+    position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;
+  }
+  .flyer{
+    position:absolute;
+    bottom:-10px;
+    font-size:15px;
+    opacity:0;
+    animation:flyUp linear forwards;
+  }
+  @keyframes flyUp{
+    0%{opacity:0;transform:translateY(0) translateX(0) rotate(0deg);}
+    10%{opacity:0.85;}
+    90%{opacity:0.6;}
+    100%{opacity:0;transform:translateY(-190px) translateX(var(--drift,14px)) rotate(12deg);}
+  }
+  .facade{
+    display:grid;
+    grid-template-columns:repeat(22,1fr);
+    gap:4px;
+    padding:10px 14px 0 14px;
+    opacity:0.9;
+    position:relative;
+    z-index:2;
+  }
+  .facade .win{
+    aspect-ratio:1/1;
+    border-radius:2px;
+    background:rgba(255,255,255,0.06);
+  }
+  .facade .win.lit{
+    background:var(--marigold);
+    box-shadow:0 0 6px 1px rgba(242,165,65,0.55);
+    animation:twinkle 3.2s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:1;}
+    50%{opacity:0.45;}
+  }
+  .hero-inner{
+    padding:22px 20px 0 20px;
+    max-width:900px;
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:0.14em;
+    color:var(--marigold);
+    font-weight:600;
+    margin:0 0 6px 0;
+  }
+  header.hero h1{
+    margin:0;
+    font-size:clamp(26px,5vw,36px);
+    font-weight:600;
+  }
+  header.hero p.tagline{
+    margin:6px 0 0 0;
+    color:#C9D0DE;
+    font-size:14.5px;
+  }
+  /* ---------- Nav tabs ---------- */
+  nav.tabs{
+    max-width:900px;
+    margin:0 auto;
+    display:flex;
+    gap:4px;
+    padding:0 16px;
+    margin-top:-18px;
+    position:relative;
+    z-index:2;
+    overflow-x:auto;
+  }
+  nav.tabs button{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    border:none;
+    background:var(--card);
+    color:var(--text-soft);
+    padding:12px 18px;
+    border-radius:10px 10px 0 0;
+    cursor:pointer;
+    white-space:nowrap;
+    box-shadow:0 -2px 10px rgba(0,0,0,0.04);
+    transition:color .2s ease, background .2s ease;
+  }
+  nav.tabs button.active{
+    color:var(--navy);
+    background:linear-gradient(180deg,#ffffff,#fbfbf8);
+  }
+  .tab-indicator{
+    position:absolute;
+    bottom:0;
+    height:3px;
+    border-radius:3px;
+    background:linear-gradient(90deg,var(--marigold),#f7c274);
+    box-shadow:0 0 8px 1px rgba(242,165,65,0.6);
+    transition:left .32s cubic-bezier(.3,.85,.3,1), width .32s cubic-bezier(.3,.85,.3,1);
+    pointer-events:none;
+  }
+  main{
+    max-width:900px;
+    margin:0 auto;
+    padding:22px 16px 60px 16px;
+  }
+  .panel{display:none;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes floatIn{from{opacity:0;transform:translateY(16px) scale(.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+  @media (prefers-reduced-motion: no-preference){
+    .panel.active{animation:fade .2s ease;}
+    .panel.active > .stat-grid, .panel.active > .card{
+      animation:floatIn .5s cubic-bezier(.22,.85,.3,1) both;
+    }
+    .panel.active > *:nth-child(1){animation-delay:.02s;}
+    .panel.active > *:nth-child(2){animation-delay:.08s;}
+    .panel.active > *:nth-child(3){animation-delay:.14s;}
+    .panel.active > *:nth-child(4){animation-delay:.20s;}
+    .panel.active > *:nth-child(n+5){animation-delay:.24s;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .orb, .flyer, .facade .win.lit{animation:none !important;}
+  }
+
+  /* ---------- Cards / stats ---------- */
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .stat-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.72));
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.7);
+    border-radius:var(--radius);
+    padding:16px;
+    box-shadow:0 10px 24px rgba(30,42,74,0.07), inset 0 1px 0 rgba(255,255,255,0.6);
+    transition:transform .25s ease, box-shadow .25s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .stat-card::before{
+    content:'';
+    position:absolute;top:0;left:0;right:0;height:40%;
+    background:linear-gradient(180deg, rgba(255,255,255,0.5), transparent);
+    pointer-events:none;
+  }
+  .stat-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 16px 30px rgba(30,42,74,0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .stat-card .num{
+    font-family:'Fraunces',serif;
+    font-size:28px;
+    font-weight:600;
+    color:var(--navy);
+    position:relative;
+  }
+  .stat-card .label{
+    font-size:12.5px;
+    color:var(--text-soft);
+    margin-top:2px;
+    position:relative;
+  }
+  .stat-card.accent .num{color:var(--sage);}
+  .stat-card.warn .num{color:var(--pending);}
+
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.7));
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.65);
+    border-radius:var(--radius);
+    padding:18px;
+    margin-bottom:16px;
+    box-shadow:0 12px 30px rgba(30,42,74,0.06), inset 0 1px 0 rgba(255,255,255,0.55);
+  }
+  .card h3{margin:0 0 4px 0;font-size:18px;font-weight:600;}
+  .card p.hint{margin:0 0 14px 0;color:var(--text-soft);font-size:13px;}
+
+  /* ---------- Month switcher ---------- */
+  .month-switch{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .month-switch button{
+    width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+    background:#fff;cursor:pointer;font-size:15px;color:var(--navy);
+  }
+  .month-switch .label{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:17px;
+    min-width:150px;
+    text-align:center;
+  }
+  .month-switch .jump{
+    margin-left:auto;
+    font-size:12.5px;
+    color:var(--sage);
+    cursor:pointer;
+    text-decoration:underline;
+  }
+
+  /* ---------- Table ---------- */
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th{
+    text-align:left;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--text-soft);
+    border-bottom:1px solid var(--border);
+    padding:8px 8px;
+  }
+  td{
+    padding:9px 8px;
+    border-bottom:1px solid var(--border);
+    vertical-align:middle;
+  }
+  tr:last-child td{border-bottom:none;}
+  .flat-badge{
+    display:inline-block;
+    background:var(--navy);
+    color:#fff;
+    font-weight:600;
+    font-size:12px;
+    padding:3px 9px;
+    border-radius:20px;
+  }
+  .flat-badge.unassigned{background:#B9BDB4;}
+  select.status{
+    border-radius:8px;
+    border:1px solid var(--border);
+    padding:6px 8px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  select.status.paid{background:var(--paid-bg);color:var(--paid);border-color:var(--paid);}
+  select.status.pending{background:var(--pending-bg);color:var(--pending);border-color:var(--pending);}
+  select.status.partial{background:var(--partial-bg);color:var(--partial);border-color:var(--partial);}
+  input.amount, input.reading{
+    width:80px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:6px 8px;
+    font-size:13px;
+    font-family:'Inter',sans-serif;
+  }
+  input.member-input{
+    width:100%;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:7px 8px;
+    font-size:13.5px;
+    font-family:'Inter',sans-serif;
+  }
+  .icon-btn{
+    border:none;background:none;cursor:pointer;color:var(--text-soft);
+    font-size:14px;padding:4px 6px;border-radius:6px;
+  }
+  .icon-btn:hover{background:var(--bg);color:var(--danger);}
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    border:none;
+    border-radius:9px;
+    padding:9px 16px;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .btn:active{transform:scale(.96);}
+  .btn::after{
+    content:'';
+    position:absolute;top:0;left:-40%;width:35%;height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,0.55), transparent);
+    transform:skewX(-18deg);
+    transition:left .55s ease;
+    pointer-events:none;
+  }
+  .btn:hover::after{left:130%;}
+  .btn-primary{background:linear-gradient(180deg,#2C3C64,var(--navy));color:#fff;box-shadow:0 4px 14px rgba(30,42,74,0.35), inset 0 1px 0 rgba(255,255,255,0.2);}
+  .btn-primary:hover{box-shadow:0 6px 18px rgba(30,42,74,0.45), inset 0 1px 0 rgba(255,255,255,0.25);}
+  .btn-ghost{background:rgba(255,255,255,0.6);color:var(--navy);border:1px solid var(--border);}
+  .btn-ghost:hover{background:#fff;}
+  .btn-sage{background:linear-gradient(180deg,#7BA283,var(--sage));color:#fff;box-shadow:0 4px 14px rgba(107,143,113,0.35);}
+  .row-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;}
+  .search-box{
+    width:100%;
+    padding:9px 12px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    font-size:14px;
+    margin-bottom:14px;
+    font-family:'Inter',sans-serif;
+  }
+  .empty{
+    text-align:center;
+    padding:30px 10px;
+    color:var(--text-soft);
+    font-size:14px;
+  }
+  .toast{
+    position:fixed;
+    bottom:20px;left:50%;
+    transform:translateX(-50%) translateY(8px);
+    background:linear-gradient(180deg,#2C3C64,var(--navy));
+    color:#fff;
+    padding:10px 18px;
+    border-radius:30px;
+    font-size:13.5px;
+    font-weight:500;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease, transform .3s cubic-bezier(.3,.85,.3,1);
+    z-index:50;
+    box-shadow:0 10px 30px rgba(30,42,74,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+  .pending-chip{
+    display:inline-block;
+    background:var(--pending-bg);
+    color:var(--pending);
+    font-size:12px;
+    font-weight:600;
+    padding:3px 9px;
+    border-radius:20px;
+    margin:3px 4px 0 0;
+  }
+  .amount-global{
+    display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13.5px;color:var(--text-soft);
+  }
+  .amount-global input{
+    width:100px;border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-family:'Inter',sans-serif;font-weight:600;color:var(--navy);
+  }
+  footer.note{
+    max-width:900px;margin:0 auto;padding:0 16px 40px 16px;color:var(--text-soft);font-size:12px;
+  }
+  /* ---------- Access bar / superuser login ---------- */
+  .access-bar{
+    max-width:900px;margin:14px auto 0 auto;padding:0 16px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .access-bar .role-chip{
+    font-size:12px;font-weight:600;color:var(--text-soft);
+    background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.65));
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,0.7);
+    padding:5px 11px;border-radius:20px;
+    box-shadow:0 4px 12px rgba(30,42,74,0.06);
+  }
+  .access-bar .role-chip.super{color:var(--sage);border-color:var(--sage);}
+  .access-bar button{padding:6px 13px;font-size:12.5px;}
+  .access-bar .change-pass{
+    font-size:12px;color:var(--sage);cursor:pointer;text-decoration:underline;background:none;border:none;
+  }
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(20,24,33,0.45);
+    backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal{
+    background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.92));
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.7);
+    border-radius:14px;padding:22px;max-width:340px;width:100%;
+    box-shadow:0 24px 60px rgba(20,24,33,0.25);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .modal-overlay.show .modal{animation:floatIn .3s cubic-bezier(.3,.85,.3,1) both;}
+  }
+  .modal h3{margin:0 0 6px 0;}
+  .modal input{margin-bottom:14px;}
+  input:disabled, select:disabled{
+    opacity:0.55;cursor:not-allowed;background:#F0F1EC;
+  }
+  /* ---------- Login gate ---------- */
+  .login-gate{
+    position:fixed;inset:0;z-index:300;
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-light) 100%);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    overflow:hidden;
+  }
+  .login-box{
+    background:linear-gradient(180deg,rgba(255,255,255,0.97),rgba(255,255,255,0.9));
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:16px;padding:28px 26px;max-width:340px;width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.6);
+    position:relative;z-index:2;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .login-box{animation:floatIn .45s cubic-bezier(.22,.85,.3,1) both;}
+  }
+  .login-box input{margin-bottom:12px;}
+  .login-error{
+    color:var(--danger);font-size:12.5px;min-height:16px;margin:-4px 0 10px 0;
+  }
+  /* ---------- Printable annual statement ---------- */
+  #printArea{display:none;}
+  #printArea table{width:100%;border-collapse:collapse;margin-top:14px;}
+  #printArea th, #printArea td{border:1px solid #ccc;padding:6px 8px;font-size:13px;text-align:left;}
+  @media print{
+    body *{visibility:hidden;}
+    #printArea, #printArea *{visibility:visible;}
+    #printArea{display:block;position:absolute;top:0;left:0;width:100%;padding:20px;}
+  }
+  @media (max-width:520px){
+    table, thead, tbody, th, td, tr{display:block;}
+    thead{display:none;}
+    tr{border-bottom:1px solid var(--border);padding:10px 0;}
+    td{border:none;padding:4px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+    td::before{content:attr(data-label);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-soft);font-weight:600;}
+  }
+  :focus-visible{outline:2px solid var(--marigold);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="login-box">
+    <p class="eyebrow" style="color:var(--marigold);">GST Association</p>
+    <h1 style="margin:0 0 4px 0;font-size:24px;">Sign in</h1>
+    <p class="hint" style="margin-bottom:18px;">Use the resident login to view, or the superuser login to manage everything.</p>
+    <input type="text" id="loginUser" class="member-input" placeholder="Username" autocomplete="username" />
+    <input type="password" id="loginPass" class="member-input" placeholder="Password" autocomplete="current-password" />
+    <p class="login-error" id="loginError"></p>
+    <button class="btn btn-primary" id="loginSubmit" style="width:100%;">Sign in</button>
+  </div>
+</div>
+
+<div id="appRoot" style="display:none;">
+
+<header class="hero">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="fly-layer" id="flyLayer"></div>
+  <div class="facade" id="facade"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Residents Welfare</p>
+    <h1>GST Association</h1>
+    <p class="tagline">Greenspace Tulasi &middot; maintenance, water billing & society accounts</p>
+  </div>
+</header>
+
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+  <button class="tab-btn" data-tab="members">Members</button>
+  <button class="tab-btn" data-tab="maintenance">Maintenance</button>
+  <button class="tab-btn" data-tab="waterreadings">Water Readings</button>
+  <button class="tab-btn" data-tab="water">Water Bill Collection</button>
+  <button class="tab-btn" data-tab="balance">Balance Sheet</button>
+  <button class="tab-btn" data-tab="reports">Reports</button>
+  <button class="tab-btn" data-tab="users">Users</button>
+  <span class="tab-indicator" id="tabIndicator"></span>
+</nav>
+
+<div class="access-bar">
+  <span class="role-chip" id="roleChip">Viewing as Resident (view only)</span>
+  <button class="btn btn-ghost" id="logoutBtn">Log out</button>
+</div>
+
+<main>
+
+  <!-- DASHBOARD -->
+  <section class="panel active" id="panel-dashboard">
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="card">
+      <h3>Maintenance &mdash; pending this month</h3>
+      <p class="hint" id="maintPendingHint"></p>
+      <div id="maintPendingList"></div>
+    </div>
+
+    <div class="card">
+      <h3>Water bill &mdash; pending this month</h3>
+      <p class="hint" id="waterPendingHint"></p>
+      <div id="waterPendingList"></div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="panel" id="panel-members">
+    <div class="card">
+      <h3>Members</h3>
+      <p class="hint">Every flat in the society, one row each. Edit names, flat numbers or phone numbers directly, or add a new member.</p>
+      <input type="text" class="search-box" id="memberSearch" placeholder="Search by name or flat number..." />
+      <table>
+        <thead><tr><th style="width:22%">Flat</th><th style="width:38%">Name</th><th style="width:28%">Phone</th><th style="width:12%"></th></tr></thead>
+        <tbody id="membersBody"></tbody>
+      </table>
+      <div class="row-actions">
+        <button class="btn btn-primary" id="addMemberBtn">+ Add member</button>
+        <span id="memberCount" style="color:var(--text-soft);font-size:13px;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAINTENANCE -->
+  <section class="panel" id="panel-maintenance">
+    <div class="card">
+      <h3>Monthly maintenance</h3>
+      <p class="hint">Mark each flat Paid, Partial or Pending for the selected month. Amounts default to the standard fee below but can be edited per flat.</p>
+      <div class="amount-global">
+        Standard monthly fee: ₹ <input type="number" id="stdAmount" min="0" step="50" />
+        <span style="font-size:12px;">(applies to flats without a custom amount)</span>
+      </div>
+      <div class="month-switch">
+        <button id="maintPrev">&#8592;</button>
+        <div class="label" id="maintMonthLabel"></div>
+        <button id="maintNext">&#8594;</button>
+        <span class="jump" id="maintToday">Jump to this month</span>
+      </div>
+      <table>
+        <thead><tr><th style="width:14%">Flat</th><th style="width:26%">Name</th><th style="width:20%">Amount (₹)</th><th style="width:20%">Status</th><th style="width:20%"></th></tr></thead>
+        <tbody id="maintBody"></tbody>
+      </table>
+      <div class="row-actions">
+        <button class="btn btn-sage" id="maintMarkAll">Mark all paid</button>
+        <button class="btn btn-ghost" id="maintCopy">Copy pending list</button>
+        <span id="maintSummary" style="color:var(--text-soft);font-size:13px;margin-left:auto;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATER READINGS -->
+  <section class="panel" id="panel-waterreadings">
+    <div class="card">
+      <h3>Monthly water readings</h3>
+      <p class="hint">Enter each flat's current meter reading. Consumption is last month's reading subtracted from this month's; the free units and rate below decide the chargeable amount.</p>
+      <div class="amount-global">
+        Free units/month: <input type="number" id="freeUnitsInput" min="0" step="10" style="width:90px;" />
+        Rate per unit (₹): <input type="number" id="rateInput" min="0" step="0.5" style="width:90px;" />
+      </div>
+      <div class="month-switch">
+        <button id="wrPrev">&#8592;</button>
+        <div class="label" id="wrMonthLabel"></div>
+        <button id="wrNext">&#8594;</button>
+        <span class="jump" id="wrToday">Jump to this month</span>
+      </div>
+      <table>
+        <thead><tr><th style="width:10%">Flat</th><th style="width:20%">Name</th><th style="width:15%">Previous</th><th style="width:15%">Current</th><th style="width:15%">Units used</th><th style="width:12%">Chargeable</th><th style="width:13%">Amount (₹)</th></tr></thead>
+        <tbody id="wrBody"></tbody>
+      </table>
+      <p class="hint" style="margin:12px 0 0 0;">First month for a flat has no "previous" reading yet, so it won't show a chargeable amount until the following month.</p>
+    </div>
+  </section>
+
+  <!-- WATER BILL COLLECTION -->
+  <section class="panel" id="panel-water">
+    <div class="card">
+      <h3>Water bill collection</h3>
+      <p class="hint">Amount is pre-filled from that flat's meter reading for the month, and can be adjusted. Mark each flat Paid once collected.</p>
+      <div class="month-switch">
+        <button id="waterPrev">&#8592;</button>
+        <div class="label" id="waterMonthLabel"></div>
+        <button id="waterNext">&#8594;</button>
+        <span class="jump" id="waterToday">Jump to this month</span>
+      </div>
+      <table>
+        <thead><tr><th style="width:14%">Flat</th><th style="width:34%">Name</th><th style="width:24%">Amount (₹)</th><th style="width:28%">Status</th></tr></thead>
+        <tbody id="waterBody"></tbody>
+      </table>
+      <div class="row-actions">
+        <button class="btn btn-sage" id="waterMarkAll">Mark all paid</button>
+        <button class="btn btn-ghost" id="waterCopy">Copy pending list</button>
+        <span id="waterSummary" style="color:var(--text-soft);font-size:13px;margin-left:auto;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BALANCE SHEET -->
+  <section class="panel" id="panel-balance">
+    <div class="card">
+      <h3>Monthly balance sheet</h3>
+      <p class="hint">Income and expenses for the selected month. Maintenance collected is pulled in automatically — add any other income or expense lines you need.</p>
+      <div class="month-switch">
+        <button id="balPrev">&#8592;</button>
+        <div class="label" id="balMonthLabel"></div>
+        <button id="balNext">&#8594;</button>
+        <span class="jump" id="balToday">Jump to this month</span>
+      </div>
+
+      <div class="stat-grid" id="balStatGrid" style="margin-bottom:18px;"></div>
+
+      <h3 style="font-size:15px;">Income</h3>
+      <table>
+        <thead><tr><th style="width:55%">Source</th><th style="width:30%">Amount (₹)</th><th style="width:15%"></th></tr></thead>
+        <tbody id="balIncomeBody"></tbody>
+      </table>
+      <div class="row-actions" style="margin-top:8px;margin-bottom:20px;">
+        <button class="btn btn-ghost" id="addIncomeBtn">+ Add income line</button>
+      </div>
+
+      <h3 style="font-size:15px;">Expenses</h3>
+      <table>
+        <thead><tr><th style="width:55%">Expense</th><th style="width:30%">Amount (₹)</th><th style="width:15%"></th></tr></thead>
+        <tbody id="balExpenseBody"></tbody>
+      </table>
+      <div class="row-actions" style="margin-top:8px;">
+        <button class="btn btn-ghost" id="addExpenseBtn">+ Add expense line</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Surplus fund</h3>
+      <p class="hint">Running society surplus, built up from monthly savings. Add a transaction, or push this month's net balance in directly.</p>
+      <div class="stat-grid" style="grid-template-columns:1fr;margin-bottom:14px;">
+        <div class="stat-card accent"><div class="num" id="surplusBalance">₹0</div><div class="label">Current surplus fund balance</div></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:20%">Date</th><th style="width:40%">Description</th><th style="width:25%">Amount (₹)</th><th style="width:15%"></th></tr></thead>
+        <tbody id="surplusBody"></tbody>
+      </table>
+      <div class="row-actions">
+        <button class="btn btn-ghost" id="addSurplusBtn">+ Add transaction</button>
+        <button class="btn btn-sage" id="pushSurplusBtn">Add this month's net balance</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Corpus fund</h3>
+      <p class="hint">Long-term / sinking fund — one-time contributions such as builder handover corpus, new-member corpus deposits, or big-ticket reserve contributions.</p>
+      <div class="stat-grid" style="grid-template-columns:1fr;margin-bottom:14px;">
+        <div class="stat-card"><div class="num" id="corpusBalance">₹0</div><div class="label">Current corpus fund balance</div></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:20%">Date</th><th style="width:40%">Description</th><th style="width:25%">Amount (₹)</th><th style="width:15%"></th></tr></thead>
+        <tbody id="corpusBody"></tbody>
+      </table>
+      <div class="row-actions">
+        <button class="btn btn-ghost" id="addCorpusBtn">+ Add transaction</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="panel" id="panel-reports">
+    <div class="card">
+      <h3>Resident payment history</h3>
+      <p class="hint">Look up any flat's maintenance and water record, month by month, for a year.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <select id="rpMember" class="member-input" style="min-width:220px;flex:1;"></select>
+        <select id="rpYear" class="member-input" style="width:110px;"></select>
+      </div>
+      <table>
+        <thead><tr><th style="width:22%">Month</th><th style="width:19%">Maintenance</th><th style="width:19%">Amount</th><th style="width:19%">Water</th><th style="width:21%">Amount</th></tr></thead>
+        <tbody id="rpBody"></tbody>
+      </table>
+      <div class="row-actions">
+        <span id="rpSummary" style="color:var(--text-soft);font-size:13px;"></span>
+        <button class="btn btn-ghost" id="rpPrint">Print annual statement</button>
+        <button class="btn btn-ghost" id="rpExport">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Income & expense summary</h3>
+      <p class="hint">Maintenance and water collected, other income, and every expense category totalled for a year — or all time to date.</p>
+      <select id="sumYear" class="member-input" style="width:180px;margin-bottom:16px;"></select>
+      <div class="stat-grid" id="sumStatGrid"></div>
+      <table>
+        <thead><tr><th style="width:70%">Expense category</th><th style="width:30%">Total (₹)</th></tr></thead>
+        <tbody id="sumBody"></tbody>
+      </table>
+      <div class="row-actions">
+        <button class="btn btn-ghost" id="sumExport">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Arrears & defaulters</h3>
+      <p class="hint">Every flat's pending months for the selected year, most-pending first — handy for a follow-up round.</p>
+      <select id="arrYear" class="member-input" style="width:110px;margin-bottom:14px;"></select>
+      <table>
+        <thead><tr><th style="width:14%">Flat</th><th style="width:36%">Name</th><th style="width:25%">Maintenance pending</th><th style="width:25%">Water pending</th></tr></thead>
+        <tbody id="arrBody"></tbody>
+      </table>
+      <div class="row-actions">
+        <button class="btn btn-ghost" id="arrCopy">Copy list</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recent activity</h3>
+      <p class="hint">Who changed what, most recent first — kept automatically as people use the app.</p>
+      <table>
+        <thead><tr><th style="width:26%">When</th><th style="width:24%">By</th><th style="width:50%">Action</th></tr></thead>
+        <tbody id="activityBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- USERS -->
+  <section class="panel" id="panel-users">
+    <div class="card">
+      <h3>My profile</h3>
+      <p class="hint">Update your own name, contact details, password or photo.</p>
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px;">
+        <img id="myAvatarPreview" alt="Profile photo" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#EEE;flex-shrink:0;" />
+        <div>
+          <input type="file" id="myAvatarInput" accept="image/*" />
+          <p class="hint" style="margin:4px 0 0 0;">Any photo works — it's resized automatically.</p>
+        </div>
+      </div>
+      <input class="member-input" id="myName" placeholder="Full name" />
+      <input class="member-input" id="myEmail" placeholder="Email" style="margin-top:10px;" />
+      <input class="member-input" id="myPhone" placeholder="Phone" style="margin-top:10px;" />
+      <input class="member-input" id="myNewPassword" type="password" placeholder="New password (leave blank to keep current)" style="margin-top:10px;" />
+      <div class="row-actions">
+        <button class="btn btn-primary" id="mySaveBtn">Save profile</button>
+      </div>
+    </div>
+
+    <div class="card" id="allUsersCard" style="display:none;">
+      <h3>Association accounts</h3>
+      <p class="hint">Add or remove logins for the committee and residents. Passwords are shown here in plain text — this is a lightweight login, not bank-grade security (see the note at the bottom of the page).</p>
+      <table>
+        <thead><tr><th style="width:8%">Photo</th><th style="width:16%">Name</th><th style="width:14%">Username</th><th style="width:14%">Password</th><th style="width:12%">Role</th><th style="width:16%">Email</th><th style="width:12%">Phone</th><th style="width:8%"></th></tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+      <div class="row-actions">
+        <button class="btn btn-primary" id="addUserBtn">+ Add account</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="printArea"></div>
+
+<footer class="note">This page uses shared data: everyone signed in sees the same members, payments, readings and balance sheet. Each person signs in with their own account from the Users tab — viewer accounts can look at everything but can't change anything; superuser accounts can edit or add anywhere, including managing other accounts. Every change is recorded in Reports → Recent activity, so it's clear who did what. Note: signing in isn't remembered across page reloads, so refreshing means signing in again. This is a lightweight login for keeping a friendly group organized, not bank-grade security — usernames, passwords and profile photos are visible to anyone who inspects the page's code, so don't reuse an important password here and don't store anything truly sensitive.</footer>
+
+</div><!-- /appRoot -->
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =========================================================================
+   SUPABASE CONFIG — paste your own project's values here (see SETUP.md)
+   ========================================================================= */
+const SUPABASE_URL = 'https://nqkobzctwaumisjorcnw.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_XaNLe5zwWLe6--vQ3LCJvQ_ZWOmQ97R';
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+/* ---------------- storage helpers (backed by Supabase, not Claude) ---------------- */
+async function sGet(key, fallback){
+  try{
+    const { data, error } = await supabaseClient
+      .from('kv_store')
+      .select('value')
+      .eq('key', key)
+      .maybeSingle();
+    if(error){ console.error('storage get failed', key, error); return fallback; }
+    return data ? data.value : fallback;
+  }catch(e){ console.error('storage get failed', key, e); return fallback; }
+}
+async function sSet(key, value){
+  try{
+    const { error } = await supabaseClient
+      .from('kv_store')
+      .upsert({ key, value, updated_at: new Date().toISOString() });
+    if(error) console.error('storage set failed', key, error);
+  }catch(e){ console.error('storage set failed', key, e); }
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._h);
+  toast._h = setTimeout(()=>t.classList.remove('show'), 1600);
+}
+
+/* ---------------- authentication (multi-user accounts) ---------------- */
+let isSuperuser = false;
+let authenticated = false;
+let currentUser = null;
+let users = [];
+let auditLog = [];
+let pendingPhoto = null;
+
+function defaultUsers(){
+  return [
+    {id:'u1', name:'Resident', username:'resident', password:'gst2026', role:'viewer', email:'', phone:'', photo:''},
+    {id:'u2', name:'Admin', username:'admin', password:'super2026', role:'superuser', email:'', phone:'', photo:''}
+  ];
+}
+async function migrateOldCredentialsIfNeeded(){
+  try{
+    const alreadyHasUsers = await sGet('gst-users', null);
+    if(alreadyHasUsers) return;
+    const old = await sGet('gst-credentials', null);
+    if(old){
+      const migrated = [
+        {id:'u1', name:'Resident', username:old.viewerUser||'resident', password:old.viewerPass||'gst2026', role:'viewer', email:'', phone:'', photo:''},
+        {id:'u2', name:'Admin', username:old.superUser||'admin', password:old.superPass||'super2026', role:'superuser', email:'', phone:'', photo:''}
+      ];
+      await sSet('gst-users', migrated);
+    }
+  }catch(e){ /* no old data — fine, defaultUsers() will seed fresh accounts */ }
+}
+async function loadUsers(){
+  const existing = await sGet('gst-users', null);
+  if(existing && existing.length){ users = existing; }
+  else { users = defaultUsers(); await sSet('gst-users', users); }
+}
+async function saveUsers(){ await sSet('gst-users', users); }
+async function loadAuditLog(){ auditLog = await sGet('gst-auditlog', []); }
+async function saveAuditLog(){ await sSet('gst-auditlog', auditLog); }
+function logAction(msg){
+  auditLog.unshift({ts:new Date().toISOString(), user: currentUser?currentUser.name:'Unknown', action:msg});
+  if(auditLog.length>300) auditLog = auditLog.slice(0,300);
+  saveAuditLog();
+  renderActivityLog();
+}
+function placeholderAvatar(name){
+  const initial = ((name||'?').trim().charAt(0)||'?').toUpperCase();
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' rx='32' fill='#1E2A4A'/><text x='32' y='41' font-size='26' fill='white' text-anchor='middle' font-family='sans-serif'>${initial}</text></svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+}
+function resizeImage(file, maxSize){
+  return new Promise((resolve,reject)=>{
+    const reader = new FileReader();
+    reader.onload = e=>{
+      const img = new Image();
+      img.onload = ()=>{
+        let w=img.width, h=img.height;
+        if(w>h){ if(w>maxSize){ h=Math.round(h*maxSize/w); w=maxSize; } }
+        else { if(h>maxSize){ w=Math.round(w*maxSize/h); h=maxSize; } }
+        const canvas = document.createElement('canvas');
+        canvas.width=w; canvas.height=h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg',0.8));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function showLoginGate(){
+  document.getElementById('loginGate').style.display='flex';
+  document.getElementById('appRoot').style.display='none';
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+  document.getElementById('loginError').textContent='';
+}
+function hideLoginGate(){
+  document.getElementById('loginGate').style.display='none';
+  document.getElementById('appRoot').style.display='block';
+}
+function attemptLogin(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const match = users.find(x=>x.username===u && x.password===p);
+  if(!match){
+    document.getElementById('loginError').textContent = 'Incorrect username or password.';
+    return;
+  }
+  currentUser = match;
+  isSuperuser = match.role==='superuser';
+  authenticated = true;
+  hideLoginGate();
+  updateAccessUI();
+  moveTabIndicator(document.querySelector('.tab-btn.active'));
+  logAction('Signed in');
+  toast(`Signed in as ${match.name}`);
+}
+document.getElementById('loginSubmit').addEventListener('click', attemptLogin);
+document.getElementById('loginPass').addEventListener('keydown', e=>{ if(e.key==='Enter') attemptLogin(); });
+document.getElementById('loginUser').addEventListener('keydown', e=>{ if(e.key==='Enter') attemptLogin(); });
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  if(authenticated) logAction('Signed out');
+  authenticated = false; isSuperuser = false; currentUser = null;
+  showLoginGate();
+});
+
+function updateAccessUI(){
+  document.getElementById('roleChip').textContent = currentUser
+    ? `${currentUser.name} — ${isSuperuser?'Superuser':'Viewer'}`
+    : 'Viewing as Resident (view only)';
+  document.getElementById('roleChip').classList.toggle('super', isSuperuser);
+  // superuser-only action buttons
+  ['addMemberBtn','maintMarkAll','addIncomeBtn','addExpenseBtn','addSurplusBtn','pushSurplusBtn','addCorpusBtn','waterMarkAll']
+    .forEach(id=>{ const el=document.getElementById(id); if(el) el.style.display = isSuperuser ? '' : 'none'; });
+  ['stdAmount','freeUnitsInput','rateInput'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.disabled = !isSuperuser;
+  });
+  // re-render everything so table-level controls reflect the current role
+  renderMembers(document.getElementById('memberSearch').value);
+  renderMaintenanceTable();
+  renderWaterReadingsTable();
+  renderWaterTable();
+  renderBalanceSheet();
+  renderDashboard();
+  renderActivityLog();
+}
+
+/* ---------------- Users tab: my profile + account management ---------------- */
+function renderUsersTab(){
+  if(!currentUser) return;
+  document.getElementById('myName').value = currentUser.name||'';
+  document.getElementById('myEmail').value = currentUser.email||'';
+  document.getElementById('myPhone').value = currentUser.phone||'';
+  document.getElementById('myNewPassword').value='';
+  pendingPhoto = null;
+  document.getElementById('myAvatarPreview').src = currentUser.photo || placeholderAvatar(currentUser.name);
+  document.getElementById('allUsersCard').style.display = isSuperuser ? '' : 'none';
+  if(isSuperuser) renderUsersTable();
+}
+document.getElementById('myAvatarInput').addEventListener('change', async e=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  try{
+    pendingPhoto = await resizeImage(file, 128);
+    document.getElementById('myAvatarPreview').src = pendingPhoto;
+  }catch(err){ toast('Could not read that image'); }
+});
+document.getElementById('mySaveBtn').addEventListener('click', async ()=>{
+  if(!currentUser) return;
+  const name = document.getElementById('myName').value.trim();
+  if(name) currentUser.name = name;
+  currentUser.email = document.getElementById('myEmail').value.trim();
+  currentUser.phone = document.getElementById('myPhone').value.trim();
+  const newPass = document.getElementById('myNewPassword').value.trim();
+  if(newPass) currentUser.password = newPass;
+  if(pendingPhoto){ currentUser.photo = pendingPhoto; pendingPhoto = null; }
+  await saveUsers();
+  logAction('Updated their own profile');
+  document.getElementById('myNewPassword').value='';
+  updateAccessUI();
+  toast('Profile saved');
+});
+function renderUsersTable(){
+  const body = document.getElementById('usersBody');
+  body.innerHTML='';
+  users.forEach(u=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td data-label="Photo">${u.photo?`<img src="${u.photo}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"/>`:`<img src="${placeholderAvatar(u.name)}" style="width:36px;height:36px;border-radius:50%;"/>`}</td>
+      <td data-label="Name"><input class="member-input" data-f="name" value="${escapeHtml(u.name)}"/></td>
+      <td data-label="Username"><input class="member-input" data-f="username" value="${escapeHtml(u.username)}"/></td>
+      <td data-label="Password"><input class="member-input" data-f="password" value="${escapeHtml(u.password)}"/></td>
+      <td data-label="Role">
+        <select class="member-input" data-f="role">
+          <option value="viewer" ${u.role==='viewer'?'selected':''}>Viewer</option>
+          <option value="superuser" ${u.role==='superuser'?'selected':''}>Superuser</option>
+        </select>
+      </td>
+      <td data-label="Email"><input class="member-input" data-f="email" value="${escapeHtml(u.email||'')}"/></td>
+      <td data-label="Phone"><input class="member-input" data-f="phone" value="${escapeHtml(u.phone||'')}"/></td>
+      <td data-label=""><button class="icon-btn" title="Remove account">&#10005;</button></td>
+    `;
+    tr.querySelectorAll('input,select').forEach(el=>{
+      el.addEventListener('change', async ()=>{
+        const field = el.dataset.f;
+        if((field==='name'||field==='username'||field==='password') && !el.value.trim()){
+          toast('That field cannot be empty'); el.value = u[field]; return;
+        }
+        if(field==='role' && u.role==='superuser' && el.value!=='superuser'){
+          const superCount = users.filter(x=>x.role==='superuser').length;
+          if(superCount<=1){ toast('Cannot demote the only superuser account'); el.value='superuser'; return; }
+        }
+        u[field] = el.value.trim ? el.value.trim() : el.value;
+        await saveUsers();
+        logAction(`Updated account "${u.username}" (${field})`);
+        toast('Saved');
+        if(currentUser && currentUser.id===u.id) updateAccessUI();
+      });
+    });
+    tr.querySelector('.icon-btn').addEventListener('click', async ()=>{
+      if(currentUser && currentUser.id===u.id){ toast("You can't delete the account you're signed in with"); return; }
+      const superCount = users.filter(x=>x.role==='superuser').length;
+      if(u.role==='superuser' && superCount<=1){ toast('Cannot delete the only superuser account'); return; }
+      if(!confirm(`Remove the login "${u.username}"?`)) return;
+      users = users.filter(x=>x.id!==u.id);
+      await saveUsers();
+      logAction(`Removed account "${u.username}"`);
+      renderUsersTable();
+    });
+    body.appendChild(tr);
+  });
+}
+document.getElementById('addUserBtn').addEventListener('click', async ()=>{
+  const nu = {id:'u'+Date.now(), name:'New user', username:'user'+Math.floor(Math.random()*9000+1000), password:'changeme', role:'viewer', email:'', phone:'', photo:''};
+  users.push(nu);
+  await saveUsers();
+  logAction(`Added account "${nu.username}"`);
+  renderUsersTable();
+});
+
+/* ---------------- activity log ---------------- */
+function renderActivityLog(){
+  const body = document.getElementById('activityBody');
+  if(!body) return;
+  const recent = auditLog.slice(0,50);
+  body.innerHTML = recent.length ? recent.map(e=>`
+    <tr>
+      <td data-label="When">${new Date(e.ts).toLocaleString('en-IN')}</td>
+      <td data-label="By">${escapeHtml(e.user)}</td>
+      <td data-label="Action">${escapeHtml(e.action)}</td>
+    </tr>
+  `).join('') : '<tr><td colspan="3"><div class="empty">No activity recorded yet.</div></td></tr>';
+}
+
+/* ---------------- seed data ---------------- */
+function seedMembers(){
+  const raw = [
+    ["102","Suresh","+1 (571) 519-9808"],
+    ["103","Nagaraju Telukuntla","+1 (404) 921-4737"],
+    ["104","Yash Raj Sri",""],
+    ["105","Siva Prasad",""],
+    ["106","Kamala","+91 96033 82167"],
+    ["107","Santosh Mahapatra",""],
+    ["202","Manikantha P",""],
+    ["203","Pradeep",""],
+    ["205","Ramakrishna Chilivery","+91 94931 22694"],
+    ["206","Revathi",""],
+    ["207","Akshita","+91 77158 47576"],
+    ["301","Resident (Greenspace 301)",""],
+    ["303","Avineesh",""],
+    ["304","Bhuvan",""],
+    ["306","Ravi Gummadi","+91 99080 89309"],
+    ["307","Giribabu",""],
+    ["401","Ratnakar",""],
+    ["402","Venu Gopal",""],
+    ["403","You (Admin)",""],
+    ["404","Sai","+91 99497 93111"],
+    ["406","Soundarya Lahari Tanikella",""],
+    ["501","Sai (2nd unit)",""],
+    ["503","G V Ramana Murthy",""],
+    ["505","Phaninder",""],
+    ["506","Ramesh",""],
+    ["507","Hari Krishna M",""],
+    ["","Eswar B",""],
+    ["","Suresh (Greenspace Tulasi)",""],
+    ["","C M Rao","+91 77220 87281"],
+    ["","Chandu","+91 80082 04105"],
+    ["","Murali Mohan Rao","+91 98665 21706"],
+    ["","Suresh Belani","+62 811-230-820"],
+    ["","Unlisted resident","+91 93947 08268"]
+  ];
+  return raw.map((r,i)=>({id:'m'+(i+1), flat:r[0], name:r[1], phone:r[2]}));
+}
+
+/* ---------------- state ---------------- */
+let members = [];
+let maintenance = {};   // { 'YYYY-MM': { memberId: {status, amount} } }
+let water = {};         // { 'YYYY-MM': { memberId: {status, reading} } }
+let settings = { stdAmount: 2500, freeUnits: 500, ratePerUnit: 5 };
+let maintCursor = new Date();
+let waterCursor = new Date();
+let balCursor = new Date();
+let wrCursor = new Date();
+let waterReadings = {}; // { 'YYYY-MM': { memberId: currentReadingNumber } }
+let balanceSheet = {}; // { 'YYYY-MM': { income:[{id,label,amount}], expenses:[{id,label,amount}] } }
+let funds = { surplus: [], corpus: [] }; // { id, date, desc, amount }
+
+function monthKey(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function prevMonthKey(d){ const p=new Date(d.getFullYear(), d.getMonth()-1, 1); return monthKey(p); }
+function monthLabel(d){ return d.toLocaleString('en-US',{month:'long',year:'numeric'}); }
+function flatSort(a,b){
+  const an = a.flat === "" ? 1 : 0, bn = b.flat === "" ? 1 : 0;
+  if(an!==bn) return an-bn;
+  return (parseInt(a.flat)||0) - (parseInt(b.flat)||0);
+}
+
+/* ---------------- persistence ---------------- */
+async function saveMembers(){ await sSet('gst-members', members); }
+async function saveMaintenance(){ await sSet('gst-maintenance', maintenance); }
+async function saveWater(){ await sSet('gst-water', water); }
+async function saveWaterReadings(){ await sSet('gst-water-readings', waterReadings); }
+async function saveSettings(){ await sSet('gst-settings', settings); }
+async function saveBalanceSheet(){ await sSet('gst-balancesheet', balanceSheet); }
+async function saveFunds(){ await sSet('gst-funds', funds); }
+
+/* ---------------- rendering: window facade ---------------- */
+function renderFacade(){
+  const f = document.getElementById('facade');
+  f.innerHTML='';
+  for(let i=0;i<66;i++){
+    const d=document.createElement('div');
+    const lit = Math.random()<0.32;
+    d.className='win'+(lit?' lit':'');
+    if(lit){
+      d.style.animationDelay = (Math.random()*3).toFixed(2)+'s';
+      d.style.animationDuration = (2.6+Math.random()*1.8).toFixed(2)+'s';
+    }
+    f.appendChild(d);
+  }
+}
+
+/* ---------------- floating payment icons (ambient header animation) ---------------- */
+const FLY_ICONS = ['₹','💧','₹','✓','💧'];
+function spawnFlyer(){
+  const layer = document.getElementById('flyLayer');
+  if(!layer || document.getElementById('appRoot').style.display==='none') return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = document.createElement('span');
+  el.className='flyer';
+  el.textContent = FLY_ICONS[Math.floor(Math.random()*FLY_ICONS.length)];
+  const left = 4 + Math.random()*92;
+  el.style.left = left+'%';
+  const duration = 5 + Math.random()*3;
+  el.style.animationDuration = duration.toFixed(2)+'s';
+  el.style.setProperty('--drift', (Math.random()*40-20).toFixed(0)+'px');
+  layer.appendChild(el);
+  el.addEventListener('animationend', ()=>el.remove());
+}
+setInterval(spawnFlyer, 2600);
+
+/* ---------------- sliding tab indicator ---------------- */
+function moveTabIndicator(btn){
+  const indicator = document.getElementById('tabIndicator');
+  if(!indicator || !btn) return;
+  indicator.style.left = btn.offsetLeft+'px';
+  indicator.style.width = btn.offsetWidth+'px';
+}
+
+/* ---------------- animated stat numbers ---------------- */
+function animateStatNumbers(container){
+  if(!container) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  container.querySelectorAll('.num').forEach(el=>{
+    const text = el.textContent.trim();
+    const match = text.match(/^([^\d]*)([\d,]+)(.*)$/);
+    if(!match) return;
+    const [,prefix,numStr,suffix] = match;
+    const target = parseInt(numStr.replace(/,/g,''),10);
+    if(isNaN(target)){ return; }
+    if(reduce){ return; }
+    const duration = 650;
+    let start=null;
+    function step(ts){
+      if(!start) start=ts;
+      const p = Math.min((ts-start)/duration,1);
+      const eased = 1-Math.pow(1-p,3);
+      el.textContent = prefix + Math.round(target*eased).toLocaleString('en-IN') + suffix;
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent = prefix + target.toLocaleString('en-IN') + suffix;
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------------- tabs ---------------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    moveTabIndicator(btn);
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab==='dashboard') renderDashboard();
+    if(btn.dataset.tab==='balance') renderBalanceSheet();
+    if(btn.dataset.tab==='waterreadings') renderWaterReadingsTable();
+    if(btn.dataset.tab==='water') renderWaterTable();
+    if(btn.dataset.tab==='reports') renderReportsTab();
+    if(btn.dataset.tab==='users') renderUsersTab();
+  });
+});
+window.addEventListener('resize', ()=>{
+  const active = document.querySelector('.tab-btn.active');
+  if(active) moveTabIndicator(active);
+});
+
+/* ---------------- MEMBERS TAB ---------------- */
+function renderMembers(filter=''){
+  const body = document.getElementById('membersBody');
+  body.innerHTML='';
+  const list = [...members].sort(flatSort).filter(m=>{
+    const q=filter.toLowerCase();
+    return !q || m.name.toLowerCase().includes(q) || m.flat.toLowerCase().includes(q);
+  });
+  if(list.length===0){
+    body.innerHTML='<tr><td colspan="4"><div class="empty">No members match your search.</div></td></tr>';
+  }
+  list.forEach(m=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML = `
+      <td data-label="Flat"><input class="member-input" data-field="flat" value="${escapeHtml(m.flat)}" placeholder="e.g. 305" /></td>
+      <td data-label="Name"><input class="member-input" data-field="name" value="${escapeHtml(m.name)}" placeholder="Resident name" /></td>
+      <td data-label="Phone"><input class="member-input" data-field="phone" value="${escapeHtml(m.phone||'')}" placeholder="+91 ..." /></td>
+      <td data-label=""><button class="icon-btn" title="Remove member">&#10005;</button></td>
+    `;
+    const inputs = tr.querySelectorAll('input');
+    inputs.forEach(inp=>{
+      inp.disabled = !isSuperuser;
+      inp.addEventListener('change', async ()=>{
+        m[inp.dataset.field]=inp.value.trim();
+        await saveMembers();
+        logAction(`Edited member ${m.flat?('Flat '+m.flat):m.name} (${inp.dataset.field})`);
+        toast('Saved');
+      });
+    });
+    const removeBtn = tr.querySelector('.icon-btn');
+    if(!isSuperuser){ removeBtn.style.display='none'; }
+    removeBtn.addEventListener('click', async ()=>{
+      if(!confirm(`Remove ${m.name || 'this member'} from the list?`)) return;
+      members = members.filter(x=>x.id!==m.id);
+      await saveMembers();
+      logAction(`Removed member ${m.flat?('Flat '+m.flat+' — '):''}${m.name}`);
+      renderMembers(document.getElementById('memberSearch').value);
+      renderMaintenanceTable();
+      renderWaterTable();
+      renderWaterReadingsTable();
+      document.getElementById('memberCount').textContent = members.length+' members';
+    });
+    body.appendChild(tr);
+  });
+  document.getElementById('memberCount').textContent = members.length+' members';
+}
+document.getElementById('memberSearch').addEventListener('input', e=>renderMembers(e.target.value));
+document.getElementById('addMemberBtn').addEventListener('click', async ()=>{
+  if(!isSuperuser) return;
+  const id='m'+Date.now();
+  members.push({id, flat:'', name:'New member', phone:''});
+  await saveMembers();
+  logAction('Added a new member');
+  renderMembers(document.getElementById('memberSearch').value);
+  renderMaintenanceTable();
+  renderWaterTable();
+  renderWaterReadingsTable();
+});
+function escapeHtml(s){
+  return (s||'').replace(/[&<>"']/g, c=>({'&':'&','<':'<','>':'>','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---------------- MAINTENANCE TAB ---------------- */
+function getMaintEntry(key, memberId){
+  if(!maintenance[key]) maintenance[key]={};
+  if(!maintenance[key][memberId]) maintenance[key][memberId]={status:'pending', amount:settings.stdAmount};
+  return maintenance[key][memberId];
+}
+function renderMaintenanceTable(){
+  const key = monthKey(maintCursor);
+  document.getElementById('maintMonthLabel').textContent = monthLabel(maintCursor);
+  const body = document.getElementById('maintBody');
+  body.innerHTML='';
+  const list=[...members].sort(flatSort);
+  let collected=0, total=0, paidCount=0;
+  list.forEach(m=>{
+    const entry = getMaintEntry(key, m.id);
+    total++;
+    if(entry.status==='paid'){ collected+=Number(entry.amount)||0; paidCount++; }
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td data-label="Flat"><span class="flat-badge ${m.flat?'':'unassigned'}">${escapeHtml(m.flat||'—')}</span></td>
+      <td data-label="Name">${escapeHtml(m.name)}</td>
+      <td data-label="Amount"><input type="number" class="amount" value="${entry.amount}" min="0" step="50"/></td>
+      <td data-label="Status">
+        <select class="status ${entry.status}">
+          <option value="pending" ${entry.status==='pending'?'selected':''}>Pending</option>
+          <option value="partial" ${entry.status==='partial'?'selected':''}>Partial</option>
+          <option value="paid" ${entry.status==='paid'?'selected':''}>Paid</option>
+        </select>
+      </td>
+      <td></td>
+    `;
+    tr.querySelector('.amount').addEventListener('change', async e=>{
+      entry.amount = Number(e.target.value)||0;
+      await saveMaintenance();
+      logAction(`Set maintenance amount for ${m.flat?('Flat '+m.flat):m.name} (${monthLabel(maintCursor)}) to ₹${entry.amount}`);
+      renderMaintenanceTable();
+    });
+    tr.querySelector('.amount').disabled = !isSuperuser;
+    const sel = tr.querySelector('.status');
+    sel.disabled = !isSuperuser;
+    sel.addEventListener('change', async e=>{
+      entry.status = e.target.value;
+      sel.className='status '+entry.status;
+      await saveMaintenance();
+      logAction(`Marked maintenance ${entry.status} for ${m.flat?('Flat '+m.flat):m.name} (${monthLabel(maintCursor)})`);
+      renderMaintenanceTable();
+      renderDashboard();
+    });
+    body.appendChild(tr);
+  });
+  document.getElementById('maintSummary').textContent =
+    `${paidCount}/${total} flats paid · ₹${collected.toLocaleString('en-IN')} collected`;
+}
+document.getElementById('stdAmount').addEventListener('change', async e=>{
+  if(!isSuperuser) return;
+  settings.stdAmount = Number(e.target.value)||0;
+  await saveSettings();
+  logAction(`Changed standard maintenance fee to ₹${settings.stdAmount}`);
+});
+document.getElementById('maintPrev').addEventListener('click', ()=>{ maintCursor.setMonth(maintCursor.getMonth()-1); renderMaintenanceTable(); });
+document.getElementById('maintNext').addEventListener('click', ()=>{ maintCursor.setMonth(maintCursor.getMonth()+1); renderMaintenanceTable(); });
+document.getElementById('maintToday').addEventListener('click', ()=>{ maintCursor=new Date(); renderMaintenanceTable(); });
+document.getElementById('maintMarkAll').addEventListener('click', async ()=>{
+  if(!isSuperuser) return;
+  const key = monthKey(maintCursor);
+  members.forEach(m=>{ getMaintEntry(key,m.id).status='paid'; });
+  await saveMaintenance();
+  logAction(`Marked all flats' maintenance paid for ${monthLabel(maintCursor)}`);
+  renderMaintenanceTable();
+  renderDashboard();
+  toast('All flats marked paid');
+});
+document.getElementById('maintCopy').addEventListener('click', ()=>{
+  const key = monthKey(maintCursor);
+  const pending = [...members].sort(flatSort).filter(m=>getMaintEntry(key,m.id).status!=='paid');
+  const msg = `Maintenance reminder — ${monthLabel(maintCursor)}\nPending flats: `+
+    pending.map(m=>m.flat||m.name).join(', ');
+  copyToClipboard(msg, 'Pending list copied');
+});
+
+/* ---------------- WATER READINGS TAB ---------------- */
+function getReadingValue(key, memberId){
+  const m = waterReadings[key];
+  return (m && m[memberId] !== undefined && m[memberId] !== '') ? Number(m[memberId]) : null;
+}
+function setReadingValue(key, memberId, val){
+  if(!waterReadings[key]) waterReadings[key]={};
+  waterReadings[key][memberId] = val;
+}
+function computeWaterBill(key, memberId){
+  const current = getReadingValue(key, memberId);
+  const previous = getReadingValue(prevMonthKey(new Date(key+'-01')), memberId);
+  if(current===null || previous===null) return null;
+  const consumption = Math.max(0, current - previous);
+  const chargeableUnits = Math.max(0, consumption - (Number(settings.freeUnits)||0));
+  const amount = chargeableUnits * (Number(settings.ratePerUnit)||0);
+  return { consumption, chargeableUnits, amount };
+}
+function renderWaterReadingsTable(){
+  const key = monthKey(wrCursor);
+  const prevKey = prevMonthKey(wrCursor);
+  document.getElementById('wrMonthLabel').textContent = monthLabel(wrCursor);
+  document.getElementById('freeUnitsInput').value = settings.freeUnits;
+  document.getElementById('rateInput').value = settings.ratePerUnit;
+  const body = document.getElementById('wrBody');
+  body.innerHTML='';
+  [...members].sort(flatSort).forEach(m=>{
+    const current = getReadingValue(key, m.id);
+    const previous = getReadingValue(prevKey, m.id);
+    const bill = computeWaterBill(key, m.id);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td data-label="Flat"><span class="flat-badge ${m.flat?'':'unassigned'}">${escapeHtml(m.flat||'—')}</span></td>
+      <td data-label="Name">${escapeHtml(m.name)}</td>
+      <td data-label="Previous">${previous!==null ? previous : '—'}</td>
+      <td data-label="Current"><input type="number" class="reading" min="0" value="${current!==null?current:''}" placeholder="e.g. 1250"/></td>
+      <td data-label="Units used">${bill ? bill.consumption : '—'}</td>
+      <td data-label="Chargeable">${bill ? bill.chargeableUnits : '—'}</td>
+      <td data-label="Amount">${bill ? '₹'+bill.amount.toLocaleString('en-IN') : '—'}</td>
+    `;
+    const readingInp = tr.querySelector('.reading');
+    readingInp.disabled = !isSuperuser;
+    readingInp.addEventListener('change', async e=>{
+      setReadingValue(key, m.id, e.target.value===''?'':Number(e.target.value));
+      await saveWaterReadings();
+      logAction(`Entered water reading for ${m.flat?('Flat '+m.flat):m.name} (${monthLabel(wrCursor)}): ${e.target.value}`);
+      renderWaterReadingsTable();
+      renderWaterTable();
+    });
+    body.appendChild(tr);
+  });
+}
+document.getElementById('freeUnitsInput').addEventListener('change', async e=>{
+  if(!isSuperuser) return;
+  settings.freeUnits = Number(e.target.value)||0;
+  await saveSettings();
+  logAction(`Changed free water units to ${settings.freeUnits}`);
+  renderWaterReadingsTable();
+  renderWaterTable();
+});
+document.getElementById('rateInput').addEventListener('change', async e=>{
+  if(!isSuperuser) return;
+  settings.ratePerUnit = Number(e.target.value)||0;
+  await saveSettings();
+  logAction(`Changed water rate to ₹${settings.ratePerUnit} per unit`);
+  renderWaterReadingsTable();
+  renderWaterTable();
+});
+document.getElementById('wrPrev').addEventListener('click', ()=>{ wrCursor.setMonth(wrCursor.getMonth()-1); renderWaterReadingsTable(); });
+document.getElementById('wrNext').addEventListener('click', ()=>{ wrCursor.setMonth(wrCursor.getMonth()+1); renderWaterReadingsTable(); });
+document.getElementById('wrToday').addEventListener('click', ()=>{ wrCursor=new Date(); renderWaterReadingsTable(); });
+
+/* ---------------- WATER BILL COLLECTION TAB ---------------- */
+function getWaterEntry(key, memberId){
+  if(!water[key]) water[key]={};
+  if(!water[key][memberId]){
+    const bill = computeWaterBill(key, memberId);
+    water[key][memberId] = {status:'pending', amount: bill ? bill.amount : 0};
+  }
+  return water[key][memberId];
+}
+function renderWaterTable(){
+  const key = monthKey(waterCursor);
+  document.getElementById('waterMonthLabel').textContent = monthLabel(waterCursor);
+  const body = document.getElementById('waterBody');
+  body.innerHTML='';
+  const list=[...members].sort(flatSort);
+  let paidCount=0;
+  list.forEach(m=>{
+    const entry = getWaterEntry(key, m.id);
+    if(entry.status==='paid') paidCount++;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td data-label="Flat"><span class="flat-badge ${m.flat?'':'unassigned'}">${escapeHtml(m.flat||'—')}</span></td>
+      <td data-label="Name">${escapeHtml(m.name)}</td>
+      <td data-label="Amount"><input type="number" class="amount" min="0" step="10" value="${entry.amount}"/></td>
+      <td data-label="Status">
+        <select class="status ${entry.status}">
+          <option value="pending" ${entry.status==='pending'?'selected':''}>Pending</option>
+          <option value="paid" ${entry.status==='paid'?'selected':''}>Paid</option>
+        </select>
+      </td>
+    `;
+    const amtInp = tr.querySelector('.amount');
+    amtInp.disabled = !isSuperuser;
+    amtInp.addEventListener('change', async e=>{
+      entry.amount = Number(e.target.value)||0;
+      await saveWater();
+      logAction(`Set water bill amount for ${m.flat?('Flat '+m.flat):m.name} (${monthLabel(waterCursor)}) to ₹${entry.amount}`);
+      renderWaterTable();
+    });
+    const sel = tr.querySelector('.status');
+    sel.disabled = !isSuperuser;
+    sel.addEventListener('change', async e=>{
+      entry.status = e.target.value;
+      sel.className='status '+entry.status;
+      await saveWater();
+      logAction(`Marked water bill ${entry.status} for ${m.flat?('Flat '+m.flat):m.name} (${monthLabel(waterCursor)})`);
+      renderWaterTable();
+      renderDashboard();
+    });
+    body.appendChild(tr);
+  });
+  document.getElementById('waterSummary').textContent = `${paidCount}/${list.length} flats paid`;
+}
+document.getElementById('waterPrev').addEventListener('click', ()=>{ waterCursor.setMonth(waterCursor.getMonth()-1); renderWaterTable(); });
+document.getElementById('waterNext').addEventListener('click', ()=>{ waterCursor.setMonth(waterCursor.getMonth()+1); renderWaterTable(); });
+document.getElementById('waterToday').addEventListener('click', ()=>{ waterCursor=new Date(); renderWaterTable(); });
+document.getElementById('waterMarkAll').addEventListener('click', async ()=>{
+  if(!isSuperuser) return;
+  const key = monthKey(waterCursor);
+  members.forEach(m=>{ getWaterEntry(key,m.id).status='paid'; });
+  await saveWater();
+  logAction(`Marked all flats' water bill paid for ${monthLabel(waterCursor)}`);
+  renderWaterTable();
+  renderDashboard();
+  toast('All flats marked paid');
+});
+document.getElementById('waterCopy').addEventListener('click', ()=>{
+  const key = monthKey(waterCursor);
+  const pending = [...members].sort(flatSort).filter(m=>getWaterEntry(key,m.id).status!=='paid');
+  const msg = `Water bill reminder — ${monthLabel(waterCursor)}\nPending flats: `+
+    pending.map(m=>m.flat||m.name).join(', ');
+  copyToClipboard(msg, 'Pending list copied');
+});
+
+function copyToClipboard(text, msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast(msg)).catch(()=>toast('Could not copy — select and copy manually'));
+  } else {
+    toast('Copy not supported in this view');
+  }
+}
+
+/* ---------------- BALANCE SHEET ---------------- */
+const DEFAULT_EXPENSES = ['Power bill','Diesel bill','Gardening bill'];
+
+function getBalEntry(key){
+  if(!balanceSheet[key]){
+    balanceSheet[key] = {
+      income: [],
+      expenses: DEFAULT_EXPENSES.map((label,i)=>({id:'e'+key+i, label, amount:0}))
+    };
+  }
+  return balanceSheet[key];
+}
+function maintenanceCollectedFor(key){
+  const m = maintenance[key] || {};
+  return members.reduce((sum,mem)=>{
+    const e = m[mem.id];
+    return sum + (e && e.status==='paid' ? (Number(e.amount)||0) : 0);
+  },0);
+}
+function renderBalanceSheet(){
+  const key = monthKey(balCursor);
+  document.getElementById('balMonthLabel').textContent = monthLabel(balCursor);
+  const entry = getBalEntry(key);
+  const maintCollected = maintenanceCollectedFor(key);
+
+  // income table: auto maintenance row (read-only) + editable extra rows
+  const incBody = document.getElementById('balIncomeBody');
+  incBody.innerHTML = `
+    <tr>
+      <td data-label="Source">Maintenance collected (auto)</td>
+      <td data-label="Amount">₹${maintCollected.toLocaleString('en-IN')}</td>
+      <td></td>
+    </tr>`;
+  entry.income.forEach(row=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td data-label="Source"><input class="member-input" value="${escapeHtml(row.label)}"/></td>
+      <td data-label="Amount"><input type="number" class="amount" value="${row.amount}" min="0" step="50"/></td>
+      <td><button class="icon-btn" title="Remove">&#10005;</button></td>
+    `;
+    const [labelInp, amtInp] = tr.querySelectorAll('input');
+    labelInp.disabled = !isSuperuser;
+    amtInp.disabled = !isSuperuser;
+    labelInp.addEventListener('change', async e=>{ row.label=e.target.value.trim(); await saveBalanceSheet(); logAction(`Renamed income line to "${row.label}" (${monthLabel(balCursor)})`); });
+    amtInp.addEventListener('change', async e=>{ row.amount=Number(e.target.value)||0; await saveBalanceSheet(); logAction(`Set income "${row.label}" to ₹${row.amount} (${monthLabel(balCursor)})`); renderBalanceSheet(); });
+    const rmBtn = tr.querySelector('.icon-btn');
+    if(!isSuperuser) rmBtn.style.display='none';
+    rmBtn.addEventListener('click', async ()=>{
+      entry.income = entry.income.filter(r=>r.id!==row.id);
+      await saveBalanceSheet();
+      logAction(`Removed income line "${row.label}" (${monthLabel(balCursor)})`);
+      renderBalanceSheet();
+    });
+    incBody.appendChild(tr);
+  });
+
+  // expenses table
+  const expBody = document.getElementById('balExpenseBody');
+  expBody.innerHTML='';
+  let totalExpenses=0;
+  entry.expenses.forEach(row=>{
+    totalExpenses += Number(row.amount)||0;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td data-label="Expense"><input class="member-input" value="${escapeHtml(row.label)}"/></td>
+      <td data-label="Amount"><input type="number" class="amount" value="${row.amount}" min="0" step="50"/></td>
+      <td><button class="icon-btn" title="Remove">&#10005;</button></td>
+    `;
+    const [labelInp, amtInp] = tr.querySelectorAll('input');
+    labelInp.disabled = !isSuperuser;
+    amtInp.disabled = !isSuperuser;
+    labelInp.addEventListener('change', async e=>{ row.label=e.target.value.trim(); await saveBalanceSheet(); logAction(`Renamed expense line to "${row.label}" (${monthLabel(balCursor)})`); });
+    amtInp.addEventListener('change', async e=>{ row.amount=Number(e.target.value)||0; await saveBalanceSheet(); logAction(`Set expense "${row.label}" to ₹${row.amount} (${monthLabel(balCursor)})`); renderBalanceSheet(); });
+    const rmBtn = tr.querySelector('.icon-btn');
+    if(!isSuperuser) rmBtn.style.display='none';
+    rmBtn.addEventListener('click', async ()=>{
+      entry.expenses = entry.expenses.filter(r=>r.id!==row.id);
+      await saveBalanceSheet();
+      logAction(`Removed expense line "${row.label}" (${monthLabel(balCursor)})`);
+      renderBalanceSheet();
+    });
+    expBody.appendChild(tr);
+  });
+
+  const totalIncome = maintCollected + entry.income.reduce((s,r)=>s+(Number(r.amount)||0),0);
+  const net = totalIncome - totalExpenses;
+  document.getElementById('balStatGrid').innerHTML = `
+    <div class="stat-card accent"><div class="num">₹${totalIncome.toLocaleString('en-IN')}</div><div class="label">Total income</div></div>
+    <div class="stat-card warn"><div class="num">₹${totalExpenses.toLocaleString('en-IN')}</div><div class="label">Total expenses</div></div>
+    <div class="stat-card"><div class="num" style="color:${net>=0?'var(--sage)':'var(--danger)'}">₹${net.toLocaleString('en-IN')}</div><div class="label">Net for the month</div></div>
+  `;
+  animateStatNumbers(document.getElementById('balStatGrid'));
+
+  renderFundTable('surplus');
+  renderFundTable('corpus');
+}
+document.getElementById('addIncomeBtn').addEventListener('click', async ()=>{
+  if(!isSuperuser) return;
+  const key = monthKey(balCursor);
+  getBalEntry(key).income.push({id:'i'+Date.now(), label:'Other income', amount:0});
+  await saveBalanceSheet();
+  logAction(`Added an income line (${monthLabel(balCursor)})`);
+  renderBalanceSheet();
+});
+document.getElementById('addExpenseBtn').addEventListener('click', async ()=>{
+  if(!isSuperuser) return;
+  const key = monthKey(balCursor);
+  getBalEntry(key).expenses.push({id:'x'+Date.now(), label:'New expense', amount:0});
+  await saveBalanceSheet();
+  logAction(`Added an expense line (${monthLabel(balCursor)})`);
+  renderBalanceSheet();
+});
+document.getElementById('balPrev').addEventListener('click', ()=>{ balCursor.setMonth(balCursor.getMonth()-1); renderBalanceSheet(); });
+document.getElementById('balNext').addEventListener('click', ()=>{ balCursor.setMonth(balCursor.getMonth()+1); renderBalanceSheet(); });
+document.getElementById('balToday').addEventListener('click', ()=>{ balCursor=new Date(); renderBalanceSheet(); });
+
+function renderFundTable(fundKey){
+  const body = document.getElementById(fundKey+'Body');
+  body.innerHTML='';
+  let balance=0;
+  funds[fundKey].forEach(tx=>{
+    balance += Number(tx.amount)||0;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td data-label="Date"><input type="date" class="member-input" value="${tx.date}"/></td>
+      <td data-label="Description"><input class="member-input" value="${escapeHtml(tx.desc)}"/></td>
+      <td data-label="Amount"><input type="number" class="amount" value="${tx.amount}" step="50"/></td>
+      <td><button class="icon-btn" title="Remove">&#10005;</button></td>
+    `;
+    const [dateInp, descInp, amtInp] = tr.querySelectorAll('input');
+    dateInp.disabled = !isSuperuser;
+    descInp.disabled = !isSuperuser;
+    amtInp.disabled = !isSuperuser;
+    dateInp.addEventListener('change', async e=>{ tx.date=e.target.value; await saveFunds(); logAction(`Updated ${fundKey} fund transaction date ("${tx.desc}")`); });
+    descInp.addEventListener('change', async e=>{ tx.desc=e.target.value.trim(); await saveFunds(); logAction(`Renamed ${fundKey} fund transaction to "${tx.desc}"`); });
+    amtInp.addEventListener('change', async e=>{ tx.amount=Number(e.target.value)||0; await saveFunds(); logAction(`Set ${fundKey} fund transaction "${tx.desc}" to ₹${tx.amount}`); renderFundTable(fundKey); });
+    const rmBtn = tr.querySelector('.icon-btn');
+    if(!isSuperuser) rmBtn.style.display='none';
+    rmBtn.addEventListener('click', async ()=>{
+      funds[fundKey] = funds[fundKey].filter(x=>x.id!==tx.id);
+      await saveFunds();
+      logAction(`Removed ${fundKey} fund transaction "${tx.desc}"`);
+      renderFundTable(fundKey);
+    });
+    body.appendChild(tr);
+  });
+  document.getElementById(fundKey+'Balance').textContent = '₹'+balance.toLocaleString('en-IN');
+}
+document.getElementById('addSurplusBtn').addEventListener('click', async ()=>{
+  if(!isSuperuser) return;
+  funds.surplus.push({id:'s'+Date.now(), date:new Date().toISOString().slice(0,10), desc:'Contribution', amount:0});
+  await saveFunds();
+  logAction('Added a surplus fund transaction');
+  renderFundTable('surplus');
+});
+document.getElementById('addCorpusBtn').addEventListener('click', async ()=>{
+  if(!isSuperuser) return;
+  funds.corpus.push({id:'c'+Date.now(), date:new Date().toISOString().slice(0,10), desc:'Corpus deposit', amount:0});
+  await saveFunds();
+  logAction('Added a corpus fund transaction');
+  renderFundTable('corpus');
+});
+document.getElementById('pushSurplusBtn').addEventListener('click', async ()=>{
+  if(!isSuperuser) return;
+  const key = monthKey(balCursor);
+  const entry = getBalEntry(key);
+  const maintCollected = maintenanceCollectedFor(key);
+  const totalIncome = maintCollected + entry.income.reduce((s,r)=>s+(Number(r.amount)||0),0);
+  const totalExpenses = entry.expenses.reduce((s,r)=>s+(Number(r.amount)||0),0);
+  const net = totalIncome - totalExpenses;
+  funds.surplus.push({id:'s'+Date.now(), date:new Date().toISOString().slice(0,10), desc:'Net balance — '+monthLabel(balCursor), amount:net});
+  await saveFunds();
+  logAction(`Pushed ${monthLabel(balCursor)}'s net balance (₹${net}) into the surplus fund`);
+  renderBalanceSheet();
+  toast('Added to surplus fund');
+});
+
+/* ---------------- REPORTS ---------------- */
+function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function yearOfKey(k){ return k.split('-')[0]; }
+function getAllMonthKeysUsed(){
+  return new Set([...Object.keys(maintenance), ...Object.keys(water), ...Object.keys(balanceSheet)]);
+}
+function getYearsList(){
+  const years = new Set();
+  getAllMonthKeysUsed().forEach(k=>years.add(yearOfKey(k)));
+  years.add(String(new Date().getFullYear()));
+  return [...years].sort((a,b)=>b-a);
+}
+function waterCollectedFor(key){
+  const w = water[key] || {};
+  return members.reduce((sum,mem)=>{
+    const e = w[mem.id];
+    return sum + (e && e.status==='paid' ? (Number(e.amount)||0) : 0);
+  },0);
+}
+function includedMonthKeysForPeriod(period){
+  if(period==='all') return [...getAllMonthKeysUsed()].sort();
+  const arr=[];
+  for(let mo=1; mo<=12; mo++) arr.push(period+'-'+pad2(mo));
+  return arr;
+}
+function downloadCSV(filename, rows){
+  const csv = rows.map(r=>r.map(cell=>`"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function populateSelectPreserving(el, optionsHtml){
+  const prev = el.value;
+  el.innerHTML = optionsHtml;
+  if(prev && [...el.options].some(o=>o.value===prev)) el.value = prev;
+}
+
+function renderReportsTab(){
+  populateSelectPreserving(document.getElementById('rpMember'),
+    [...members].sort(flatSort).map(m=>`<option value="${m.id}">${escapeHtml((m.flat?('Flat '+m.flat+' — '):'')+m.name)}</option>`).join(''));
+  const years = getYearsList();
+  const yearOpts = years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  populateSelectPreserving(document.getElementById('rpYear'), yearOpts);
+  populateSelectPreserving(document.getElementById('sumYear'), `<option value="all">All time (to date)</option>`+yearOpts);
+  populateSelectPreserving(document.getElementById('arrYear'), yearOpts);
+  renderResidentHistory();
+  renderSummaryReport();
+  renderArrearsReport();
+}
+
+/* -- resident payment history -- */
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderResidentHistory(){
+  const memberId = document.getElementById('rpMember').value;
+  const year = document.getElementById('rpYear').value;
+  const body = document.getElementById('rpBody');
+  if(!memberId || !year){ body.innerHTML=''; return; }
+  const member = members.find(m=>m.id===memberId);
+  body.innerHTML='';
+  let maintTotal=0, waterTotal=0, maintPaid=0, waterPaid=0;
+  for(let mo=1; mo<=12; mo++){
+    const key = year+'-'+pad2(mo);
+    const me = (maintenance[key]||{})[memberId];
+    const we = (water[key]||{})[memberId];
+    if(me && me.status==='paid'){ maintTotal+=Number(me.amount)||0; maintPaid++; }
+    if(we && we.status==='paid'){ waterTotal+=Number(we.amount)||0; waterPaid++; }
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td data-label="Month">${MONTH_NAMES[mo-1]}</td>
+      <td data-label="Maintenance">${me?capitalize(me.status):'—'}</td>
+      <td data-label="Amount">${me?'₹'+(Number(me.amount)||0).toLocaleString('en-IN'):'—'}</td>
+      <td data-label="Water">${we?capitalize(we.status):'—'}</td>
+      <td data-label="Amount">${we?'₹'+(Number(we.amount)||0).toLocaleString('en-IN'):'—'}</td>
+    `;
+    body.appendChild(tr);
+  }
+  const who = member ? (member.flat?('Flat '+member.flat+' · '):'')+member.name : '';
+  document.getElementById('rpSummary').textContent =
+    `${who} — Maintenance paid ${maintPaid}/12 (₹${maintTotal.toLocaleString('en-IN')}) · Water paid ${waterPaid}/12 (₹${waterTotal.toLocaleString('en-IN')})`;
+}
+document.getElementById('rpMember').addEventListener('change', renderResidentHistory);
+document.getElementById('rpYear').addEventListener('change', renderResidentHistory);
+document.getElementById('rpExport').addEventListener('click', ()=>{
+  const memberId = document.getElementById('rpMember').value;
+  const year = document.getElementById('rpYear').value;
+  const member = members.find(m=>m.id===memberId);
+  if(!member) return;
+  const rows = [['Month','Maintenance Status','Maintenance Amount','Water Status','Water Amount']];
+  for(let mo=1; mo<=12; mo++){
+    const key = year+'-'+pad2(mo);
+    const me = (maintenance[key]||{})[memberId];
+    const we = (water[key]||{})[memberId];
+    rows.push([MONTH_NAMES[mo-1], me?capitalize(me.status):'', me?Number(me.amount)||0:'', we?capitalize(we.status):'', we?Number(we.amount)||0:'']);
+  }
+  downloadCSV(`payment-history-${member.flat||member.name}-${year}.csv`, rows);
+});
+document.getElementById('rpPrint').addEventListener('click', ()=>{
+  const memberId = document.getElementById('rpMember').value;
+  const year = document.getElementById('rpYear').value;
+  const member = members.find(m=>m.id===memberId);
+  if(!member) return;
+  let maintTotal=0, waterTotal=0, maintPaid=0, waterPaid=0;
+  let rowsHtml='';
+  for(let mo=1; mo<=12; mo++){
+    const key = year+'-'+pad2(mo);
+    const me = (maintenance[key]||{})[memberId];
+    const we = (water[key]||{})[memberId];
+    if(me && me.status==='paid'){ maintTotal+=Number(me.amount)||0; maintPaid++; }
+    if(we && we.status==='paid'){ waterTotal+=Number(we.amount)||0; waterPaid++; }
+    rowsHtml += `<tr>
+      <td>${MONTH_NAMES[mo-1]}</td>
+      <td>${me?capitalize(me.status):'—'}</td>
+      <td>${me?'₹'+(Number(me.amount)||0).toLocaleString('en-IN'):'—'}</td>
+      <td>${we?capitalize(we.status):'—'}</td>
+      <td>${we?'₹'+(Number(we.amount)||0).toLocaleString('en-IN'):'—'}</td>
+    </tr>`;
+  }
+  const who = (member.flat?('Flat '+member.flat+' — '):'')+member.name;
+  document.getElementById('printArea').innerHTML = `
+    <h2 style="margin-bottom:2px;">GST Association</h2>
+    <p style="margin:0 0 18px 0;color:#555;">Annual payment statement — ${year}</p>
+    <p><strong>${escapeHtml(who)}</strong></p>
+    <table>
+      <thead><tr><th>Month</th><th>Maintenance</th><th>Amount</th><th>Water</th><th>Amount</th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <p style="margin-top:14px;"><strong>Maintenance paid:</strong> ${maintPaid}/12 months, ₹${maintTotal.toLocaleString('en-IN')} &nbsp;&nbsp;
+       <strong>Water paid:</strong> ${waterPaid}/12 months, ₹${waterTotal.toLocaleString('en-IN')}</p>
+    <p style="margin-top:24px;color:#888;font-size:12px;">Generated on ${new Date().toLocaleString('en-IN')}</p>
+  `;
+  window.print();
+});
+
+/* -- income & expense summary -- */
+function renderSummaryReport(){
+  const period = document.getElementById('sumYear').value;
+  const keys = includedMonthKeysForPeriod(period);
+  let maintCollected=0, waterCollected=0, otherIncome=0;
+  const expenseTotals={};
+  keys.forEach(key=>{
+    maintCollected += maintenanceCollectedFor(key);
+    waterCollected += waterCollectedFor(key);
+    const bs = balanceSheet[key];
+    if(bs){
+      (bs.income||[]).forEach(r=>{ otherIncome += Number(r.amount)||0; });
+      (bs.expenses||[]).forEach(r=>{
+        const label = r.label || 'Other';
+        expenseTotals[label] = (expenseTotals[label]||0) + (Number(r.amount)||0);
+      });
+    }
+  });
+  const totalExpenses = Object.values(expenseTotals).reduce((a,b)=>a+b,0);
+  const totalIncome = maintCollected+waterCollected+otherIncome;
+  const net = totalIncome-totalExpenses;
+  document.getElementById('sumStatGrid').innerHTML = `
+    <div class="stat-card accent"><div class="num">₹${maintCollected.toLocaleString('en-IN')}</div><div class="label">Maintenance collected</div></div>
+    <div class="stat-card"><div class="num">₹${waterCollected.toLocaleString('en-IN')}</div><div class="label">Water collected</div></div>
+    <div class="stat-card"><div class="num">₹${otherIncome.toLocaleString('en-IN')}</div><div class="label">Other income</div></div>
+    <div class="stat-card warn"><div class="num">₹${totalExpenses.toLocaleString('en-IN')}</div><div class="label">Total expenses</div></div>
+    <div class="stat-card"><div class="num" style="color:${net>=0?'var(--sage)':'var(--danger)'}">₹${net.toLocaleString('en-IN')}</div><div class="label">Net</div></div>
+  `;
+  animateStatNumbers(document.getElementById('sumStatGrid'));
+  const rows = Object.entries(expenseTotals).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('sumBody').innerHTML = rows.length
+    ? rows.map(([label,total])=>`<tr><td data-label="Category">${escapeHtml(label)}</td><td data-label="Total">₹${total.toLocaleString('en-IN')}</td></tr>`).join('')
+    : '<tr><td colspan="2"><div class="empty">No expenses recorded for this period.</div></td></tr>';
+}
+document.getElementById('sumYear').addEventListener('change', renderSummaryReport);
+document.getElementById('sumExport').addEventListener('click', ()=>{
+  const period = document.getElementById('sumYear').value;
+  const keys = includedMonthKeysForPeriod(period);
+  let maintCollected=0, waterCollected=0, otherIncome=0;
+  const expenseTotals={};
+  keys.forEach(key=>{
+    maintCollected += maintenanceCollectedFor(key);
+    waterCollected += waterCollectedFor(key);
+    const bs = balanceSheet[key];
+    if(bs){
+      (bs.income||[]).forEach(r=>{ otherIncome += Number(r.amount)||0; });
+      (bs.expenses||[]).forEach(r=>{
+        const label = r.label || 'Other';
+        expenseTotals[label] = (expenseTotals[label]||0) + (Number(r.amount)||0);
+      });
+    }
+  });
+  const rows = [['Category','Total']];
+  rows.push(['Maintenance collected', maintCollected]);
+  rows.push(['Water collected', waterCollected]);
+  rows.push(['Other income', otherIncome]);
+  Object.entries(expenseTotals).forEach(([label,total])=>rows.push([label, total]));
+  downloadCSV(`income-expense-summary-${period}.csv`, rows);
+});
+
+/* -- arrears / defaulters -- */
+function renderArrearsReport(){
+  const year = document.getElementById('arrYear').value;
+  const body = document.getElementById('arrBody');
+  const computed = [...members].sort(flatSort).map(m=>{
+    let maintPending=0, waterPending=0;
+    for(let mo=1; mo<=12; mo++){
+      const key = year+'-'+pad2(mo);
+      const meStatus = ((maintenance[key]||{})[m.id]||{}).status || 'pending';
+      const weStatus = ((water[key]||{})[m.id]||{}).status || 'pending';
+      if(meStatus!=='paid') maintPending++;
+      if(weStatus!=='paid') waterPending++;
+    }
+    return {m, maintPending, waterPending};
+  }).sort((a,b)=>(b.maintPending+b.waterPending)-(a.maintPending+a.waterPending));
+  body.innerHTML = computed.map(r=>`
+    <tr>
+      <td data-label="Flat"><span class="flat-badge ${r.m.flat?'':'unassigned'}">${escapeHtml(r.m.flat||'—')}</span></td>
+      <td data-label="Name">${escapeHtml(r.m.name)}</td>
+      <td data-label="Maintenance pending">${r.maintPending} month${r.maintPending===1?'':'s'}</td>
+      <td data-label="Water pending">${r.waterPending} month${r.waterPending===1?'':'s'}</td>
+    </tr>
+  `).join('');
+}
+document.getElementById('arrYear').addEventListener('change', renderArrearsReport);
+document.getElementById('arrCopy').addEventListener('click', ()=>{
+  const year = document.getElementById('arrYear').value;
+  const list = [...members].sort(flatSort).map(m=>{
+    let maintPending=0, waterPending=0;
+    for(let mo=1; mo<=12; mo++){
+      const key = year+'-'+pad2(mo);
+      const meStatus = ((maintenance[key]||{})[m.id]||{}).status || 'pending';
+      const weStatus = ((water[key]||{})[m.id]||{}).status || 'pending';
+      if(meStatus!=='paid') maintPending++;
+      if(weStatus!=='paid') waterPending++;
+    }
+    return {m, maintPending, waterPending};
+  }).filter(r=>r.maintPending>0 || r.waterPending>0);
+  const msg = `Arrears — ${year}\n`+list.map(r=>`${r.m.flat||r.m.name}: maintenance ${r.maintPending} mo, water ${r.waterPending} mo`).join('\n');
+  copyToClipboard(msg, 'Arrears list copied');
+});
+
+/* ---------------- DASHBOARD ---------------- */
+function renderDashboard(){
+  const mKey = monthKey(new Date());
+  const total = members.length;
+  let maintPaid=0, maintCollected=0;
+  let waterPaid=0;
+  const maintPendingFlats=[];
+  const waterPendingFlats=[];
+  [...members].sort(flatSort).forEach(m=>{
+    const me = getMaintEntry(mKey, m.id);
+    if(me.status==='paid'){ maintPaid++; maintCollected+=Number(me.amount)||0; }
+    else maintPendingFlats.push(m);
+    const we = getWaterEntry(mKey, m.id);
+    if(we.status==='paid') waterPaid++;
+    else waterPendingFlats.push(m);
+  });
+  const surplusBal = (funds.surplus||[]).reduce((s,t)=>s+(Number(t.amount)||0),0);
+  const corpusBal = (funds.corpus||[]).reduce((s,t)=>s+(Number(t.amount)||0),0);
+  document.getElementById('statGrid').innerHTML = `
+    <div class="stat-card"><div class="num">${total}</div><div class="label">Total flats</div></div>
+    <div class="stat-card accent"><div class="num">${maintPaid}/${total}</div><div class="label">Maintenance paid (${monthLabel(new Date())})</div></div>
+    <div class="stat-card"><div class="num">₹${maintCollected.toLocaleString('en-IN')}</div><div class="label">Collected this month</div></div>
+    <div class="stat-card warn"><div class="num">${waterPaid}/${total}</div><div class="label">Water bill paid</div></div>
+    <div class="stat-card accent"><div class="num">₹${surplusBal.toLocaleString('en-IN')}</div><div class="label">Surplus fund balance</div></div>
+    <div class="stat-card"><div class="num">₹${corpusBal.toLocaleString('en-IN')}</div><div class="label">Corpus fund balance</div></div>
+  `;
+  animateStatNumbers(document.getElementById('statGrid'));
+  document.getElementById('maintPendingHint').textContent = maintPendingFlats.length
+    ? maintPendingFlats.length+' flat(s) yet to pay maintenance for '+monthLabel(new Date())+':'
+    : 'All flats have paid maintenance for '+monthLabel(new Date())+'. 🎉';
+  document.getElementById('maintPendingList').innerHTML = maintPendingFlats
+    .map(m=>`<span class="pending-chip">${escapeHtml(m.flat||m.name)}</span>`).join('');
+  document.getElementById('waterPendingHint').textContent = waterPendingFlats.length
+    ? waterPendingFlats.length+' flat(s) yet to pay the water bill for '+monthLabel(new Date())+':'
+    : 'All flats have paid the water bill for '+monthLabel(new Date())+'. 🎉';
+  document.getElementById('waterPendingList').innerHTML = waterPendingFlats
+    .map(m=>`<span class="pending-chip">${escapeHtml(m.flat||m.name)}</span>`).join('');
+}
+
+/* ---------------- init ---------------- */
+async function init(){
+  renderFacade();
+  await migrateOldCredentialsIfNeeded();
+  await loadUsers();
+  await loadAuditLog();
+  const existingMembers = await sGet('gst-members', null);
+  members = existingMembers || seedMembers();
+  maintenance = await sGet('gst-maintenance', {});
+  water = await sGet('gst-water', {});
+  waterReadings = await sGet('gst-water-readings', {});
+  settings = await sGet('gst-settings', {stdAmount:2500, freeUnits:500, ratePerUnit:5});
+  balanceSheet = await sGet('gst-balancesheet', {});
+  funds = await sGet('gst-funds', {surplus:[], corpus:[]});
+  document.getElementById('stdAmount').value = settings.stdAmount;
+  document.getElementById('freeUnitsInput').value = settings.freeUnits;
+  document.getElementById('rateInput').value = settings.ratePerUnit;
+  if(!existingMembers){
+    await saveMembers();
+  }
+  // data is loaded and rendered into the hidden appRoot; the login gate stays
+  // on top until someone signs in with either account
+  updateAccessUI();
+  document.getElementById('loginUser').focus();
+}
+init();
+</script>
+
+</body>
+</html>
